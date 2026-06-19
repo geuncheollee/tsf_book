@@ -1,0 +1,749 @@
+{
+  "10.1016/0304-4076(86)90063-1": {
+    "found": true,
+    "title": "Generalized autoregressive conditional heteroskedasticity",
+    "authors": [
+      "Bollerslev, Tim"
+    ],
+    "year": 1986,
+    "container": "Journal of Econometrics",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.asoc.2020.106181": {
+    "found": true,
+    "title": "Financial time series forecasting with deep learning : A systematic literature review: 2005–2019",
+    "authors": [
+      "Sezer, Omer Berat",
+      "Gudelek, Mehmet Ugur",
+      "Ozbayoglu, Ahmet Murat"
+    ],
+    "year": 2020,
+    "container": "Applied Soft Computing",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ejor.2009.10.003": {
+    "found": true,
+    "title": "Triple seasonal methods for short-term electricity demand forecasting",
+    "authors": [
+      "Taylor, James W."
+    ],
+    "year": 2010,
+    "container": "European Journal of Operational Research",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.energy.2020.118874": {
+    "found": true,
+    "title": "A novel stacked generalization ensemble-based hybrid LGBM-XGB-MLP model for Short-Term Load Forecasting",
+    "authors": [
+      "Massaoudi, Mohamed",
+      "Refaat, Shady S.",
+      "Chihi, Ines",
+      "Trabelsi, Mohamed",
+      "Oueslati, Fakhreddine S.",
+      "Abu-Rub, Haitham"
+    ],
+    "year": 2021,
+    "container": "Energy",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.erss.2021.102106": {
+    "found": true,
+    "title": "Cascading risks: Understanding the 2021 winter blackout in Texas",
+    "authors": [
+      "Busby, Joshua W.",
+      "Baker, Kyri",
+      "Bazilian, Morgan D.",
+      "Gilbert, Alex Q.",
+      "Grubert, Emily",
+      "Rai, Varun",
+      "Rhodes, Joshua D.",
+      "Shidore, Sarang",
+      "Smith, Caitlin A.",
+      "Webber, Michael E."
+    ],
+    "year": 2021,
+    "container": "Energy Research &amp; Social Science",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ijforecast.2003.09.015": {
+    "found": true,
+    "title": "Forecasting seasonals and trends by exponentially weighted moving averages",
+    "authors": [
+      "Holt, Charles C."
+    ],
+    "year": 2004,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ijforecast.2006.03.005": {
+    "found": true,
+    "title": "Exponential smoothing: The state of the art—Part II",
+    "authors": [
+      "Gardner, Everette S."
+    ],
+    "year": 2006,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ijforecast.2016.02.001": {
+    "found": true,
+    "title": "Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond",
+    "authors": [
+      "Hong, Tao",
+      "Pinson, Pierre",
+      "Fan, Shu",
+      "Zareipour, Hamidreza",
+      "Troccoli, Alberto",
+      "Hyndman, Rob J."
+    ],
+    "year": 2016,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ijforecast.2019.02.011": {
+    "found": true,
+    "title": "FFORMA: Feature-based forecast model averaging",
+    "authors": [
+      "Montero-Manso, Pablo",
+      "Athanasopoulos, George",
+      "Hyndman, Rob J.",
+      "Talagala, Thiyanga S."
+    ],
+    "year": 2020,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ijforecast.2019.03.017": {
+    "found": true,
+    "title": "A hybrid method of exponential smoothing and recurrent neural networks for time series forecasting",
+    "authors": [
+      "Smyl, Slawek"
+    ],
+    "year": 2020,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ijforecast.2019.07.001": {
+    "found": true,
+    "title": "DeepAR: Probabilistic forecasting with autoregressive recurrent networks",
+    "authors": [
+      "Salinas, David",
+      "Flunkert, Valentin",
+      "Gasthaus, Jan",
+      "Januschowski, Tim"
+    ],
+    "year": 2020,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ijforecast.2020.07.007": {
+    "found": true,
+    "title": "Kaggle forecasting competitions: An overlooked learning opportunity",
+    "authors": [
+      "Bojer, Casper Solheim",
+      "Meldgaard, Jens Peder"
+    ],
+    "year": 2021,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ijforecast.2021.11.001": {
+    "found": true,
+    "title": "Forecasting: theory and practice",
+    "authors": [
+      "Petropoulos, Fotios",
+      "Apiletti, Daniele",
+      "Assimakopoulos, Vassilios",
+      "Babai, Mohamed Zied",
+      "Barrow, Devon K.",
+      "Ben Taieb, Souhaib",
+      "Bergmeir, Christoph",
+      "Bessa, Ricardo J.",
+      "Bijak, Jakub",
+      "Boylan, John E.",
+      "Browell, Jethro",
+      "Carnevale, Claudio",
+      "Castle, Jennifer L.",
+      "Cirillo, Pasquale",
+      "Clements, Michael P.",
+      "Cordeiro, Clara",
+      "Cyrino Oliveira, Fernando Luiz",
+      "De Baets, Shari",
+      "Dokumentov, Alexander",
+      "Ellison, Joanne",
+      "Fiszeder, Piotr",
+      "Franses, Philip Hans",
+      "Frazier, David T.",
+      "Gilliland, Michael",
+      "Gönül, M. Sinan",
+      "Goodwin, Paul",
+      "Grossi, Luigi",
+      "Grushka-Cockayne, Yael",
+      "Guidolin, Mariangela",
+      "Guidolin, Massimo",
+      "Gunter, Ulrich",
+      "Guo, Xiaojia",
+      "Guseo, Renato",
+      "Harvey, Nigel",
+      "Hendry, David F.",
+      "Hollyman, Ross",
+      "Januschowski, Tim",
+      "Jeon, Jooyoung",
+      "Jose, Victor Richmond R.",
+      "Kang, Yanfei",
+      "Koehler, Anne B.",
+      "Kolassa, Stephan",
+      "Kourentzes, Nikolaos",
+      "Leva, Sonia",
+      "Li, Feng",
+      "Litsiou, Konstantia",
+      "Makridakis, Spyros",
+      "Martin, Gael M.",
+      "Martinez, Andrew B.",
+      "Meeran, Sheik",
+      "Modis, Theodore",
+      "Nikolopoulos, Konstantinos",
+      "Önkal, Dilek",
+      "Paccagnini, Alessia",
+      "Panagiotelis, Anastasios",
+      "Panapakidis, Ioannis",
+      "Pavía, Jose M.",
+      "Pedio, Manuela",
+      "Pedregal, Diego J.",
+      "Pinson, Pierre",
+      "Ramos, Patrícia",
+      "Rapach, David E.",
+      "Reade, J. James",
+      "Rostami-Tabar, Bahman",
+      "Rubaszek, Michał",
+      "Sermpinis, Georgios",
+      "Shang, Han Lin",
+      "Spiliotis, Evangelos",
+      "Syntetos, Aris A.",
+      "Talagala, Priyanga Dilini",
+      "Talagala, Thiyanga S.",
+      "Tashman, Len",
+      "Thomakos, Dimitrios",
+      "Thorarinsdottir, Thordis",
+      "Todini, Ezio",
+      "Trapero Arenas, Juan Ramón",
+      "Wang, Xiaoqian",
+      "Winkler, Robert L.",
+      "Yusupova, Alisa",
+      "Ziel, Florian"
+    ],
+    "year": 2022,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ijforecast.2021.11.013": {
+    "found": true,
+    "title": "M5 accuracy competition: Results, findings, and conclusions",
+    "authors": [
+      "Makridakis, Spyros",
+      "Spiliotis, Evangelos",
+      "Assimakopoulos, Vassilios"
+    ],
+    "year": 2022,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.jjimei.2022.100058": {
+    "found": true,
+    "title": "Time-series forecasting of seasonal items sales using machine learning – A comparative analysis",
+    "authors": [
+      "Ensafi, Yasaman",
+      "Amin, Saman Hassanzadeh",
+      "Zhang, Guoqing",
+      "Shah, Bharat"
+    ],
+    "year": 2022,
+    "container": "International Journal of Information Management Data Insights",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/s0169-2070(00)00057-1": {
+    "found": true,
+    "title": "The M3-Competition: results, conclusions and implications",
+    "authors": [
+      "Makridakis, Spyros",
+      "Hibon, Michèle"
+    ],
+    "year": 2000,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/s0169-2070(00)00065-0": {
+    "found": true,
+    "title": "Out-of-sample tests of forecasting accuracy: an analysis and review",
+    "authors": [
+      "Tashman, Leonard J."
+    ],
+    "year": 2000,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/s0169-2070(01)00110-8": {
+    "found": true,
+    "title": "A state space framework for automatic forecasting using exponential smoothing methods",
+    "authors": [
+      "Hyndman, Rob J",
+      "Koehler, Anne B",
+      "Snyder, Ralph D",
+      "Grose, Simone"
+    ],
+    "year": 2002,
+    "container": "International Journal of Forecasting",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/s0893-6080(05)80023-1": {
+    "found": true,
+    "title": "Stacked generalization",
+    "authors": [
+      "Wolpert, David H."
+    ],
+    "year": 1992,
+    "container": "Neural Networks",
+    "type": "journal-article",
+    "publisher": "Elsevier BV"
+  },
+  "10.1057/jors.1969.103": {
+    "found": true,
+    "title": "The Combination of Forecasts",
+    "authors": [
+      "Bates, J. M.",
+      "Granger, C. W. J."
+    ],
+    "year": 1969,
+    "container": "Journal of the Operational Research Society",
+    "type": "journal-article",
+    "publisher": "Informa UK Limited"
+  },
+  "10.1057/jors.1972.50": {
+    "found": true,
+    "title": "Forecasting and Stock Control for Intermittent Demands",
+    "authors": [
+      "Croston, J. D."
+    ],
+    "year": 1972,
+    "container": "Journal of the Operational Research Society",
+    "type": "journal-article",
+    "publisher": "Informa UK Limited"
+  },
+  "10.1080/00031305.2017.1380080": {
+    "found": true,
+    "title": "Forecasting at Scale",
+    "authors": [
+      "Taylor, Sean J.",
+      "Letham, Benjamin"
+    ],
+    "year": 2018,
+    "container": "The American Statistician",
+    "type": "journal-article",
+    "publisher": "Informa UK Limited"
+  },
+  "10.1080/03610918.2020.1854302": {
+    "found": true,
+    "title": "Employing long short-term memory and Facebook prophet model in air temperature forecasting",
+    "authors": [
+      "Toharudin, Toni",
+      "Pontoh, Resa Septiani",
+      "Caraka, Rezzy Eko",
+      "Zahroh, Solichatus",
+      "Lee, Youngjo",
+      "Chen, Rung Ching"
+    ],
+    "year": 2021,
+    "container": "Communications in Statistics - Simulation and Computation",
+    "type": "journal-article",
+    "publisher": "Informa UK Limited"
+  },
+  "10.1088/1748-9326/ac0278": {
+    "found": true,
+    "title": "How unprecedented was the February 2021 Texas cold snap?",
+    "authors": [
+      "Doss-Gollin, James",
+      "Farnham, David J",
+      "Lall, Upmanu",
+      "Modi, Vijay"
+    ],
+    "year": 2021,
+    "container": "Environmental Research Letters",
+    "type": "journal-article",
+    "publisher": "IOP Publishing"
+  },
+  "10.1109/tac.1974.1100705": {
+    "found": true,
+    "title": "A new look at the statistical model identification",
+    "authors": [
+      "Akaike, H."
+    ],
+    "year": 1974,
+    "container": "IEEE Transactions on Automatic Control",
+    "type": "journal-article",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "10.1145/2939672.2939778": {
+    "found": true,
+    "title": "\"Why Should I Trust You?\"",
+    "authors": [
+      "Ribeiro, Marco Tulio",
+      "Singh, Sameer",
+      "Guestrin, Carlos"
+    ],
+    "year": 2016,
+    "container": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+    "type": "proceedings-article",
+    "publisher": "ACM"
+  },
+  "10.1145/3209978.3210006": {
+    "found": true,
+    "title": "Modeling Long- and Short-Term Temporal Patterns with Deep Neural Networks",
+    "authors": [
+      "Lai, Guokun",
+      "Chang, Wei-Cheng",
+      "Yang, Yiming",
+      "Liu, Hanxiao"
+    ],
+    "year": 2018,
+    "container": "The 41st International ACM SIGIR Conference on Research &amp; Development in Information Retrieval",
+    "type": "proceedings-article",
+    "publisher": "ACM"
+  },
+  "10.1214/aos/1176344136": {
+    "found": true,
+    "title": "Estimating the Dimension of a Model",
+    "authors": [
+      "Schwarz, Gideon"
+    ],
+    "year": 1978,
+    "container": "The Annals of Statistics",
+    "type": "journal-article",
+    "publisher": "Institute of Mathematical Statistics"
+  },
+  "10.1287/mnsc.15.5.215": {
+    "found": true,
+    "title": "A New Product Growth for Model Consumer Durables",
+    "authors": [
+      "Bass, Frank M."
+    ],
+    "year": 1969,
+    "container": "Management Science",
+    "type": "journal-article",
+    "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)"
+  },
+  "10.1287/mnsc.31.10.1237": {
+    "found": true,
+    "title": "Forecasting Trends in Time Series",
+    "authors": [
+      "Gardner, Everette S.",
+      "Mckenzie, Ed."
+    ],
+    "year": 1985,
+    "container": "Management Science",
+    "type": "journal-article",
+    "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)"
+  },
+  "10.1287/mnsc.43.4.546": {
+    "found": true,
+    "title": "Information Distortion in a Supply Chain: The Bullwhip Effect",
+    "authors": [
+      "Lee, Hau L.",
+      "Padmanabhan, V.",
+      "Whang, Seungjin"
+    ],
+    "year": 1997,
+    "container": "Management Science",
+    "type": "journal-article",
+    "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)"
+  },
+  "10.1287/mnsc.6.3.324": {
+    "found": true,
+    "title": "Forecasting Sales by Exponentially Weighted Moving Averages",
+    "authors": [
+      "Winters, Peter R."
+    ],
+    "year": 1960,
+    "container": "Management Science",
+    "type": "journal-article",
+    "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)"
+  },
+  "10.1287/opre.1090.0698": {
+    "found": true,
+    "title": "Inventory Management of a Fast-Fashion Retail Network",
+    "authors": [
+      "Caro, Felipe",
+      "Gallien, Jérémie"
+    ],
+    "year": 2010,
+    "container": "Operations Research",
+    "type": "journal-article",
+    "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)"
+  },
+  "10.1287/opre.1120.1102": {
+    "found": true,
+    "title": "Clearance Pricing Optimization for a Fast-Fashion Retailer",
+    "authors": [
+      "Caro, Felipe",
+      "Gallien, Jérémie"
+    ],
+    "year": 2012,
+    "container": "Operations Research",
+    "type": "journal-article",
+    "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)"
+  },
+  "10.18637/jss.v027.i03": {
+    "found": true,
+    "title": "Automatic Time Series Forecasting: The<b>forecast</b>Package for<i>R</i>",
+    "authors": [
+      "Hyndman, Rob J.",
+      "Khandakar, Yeasmin"
+    ],
+    "year": 2008,
+    "container": "Journal of Statistical Software",
+    "type": "journal-article",
+    "publisher": "Foundation for Open Access Statistic"
+  },
+  "10.2143/ast.23.2.2005092": {
+    "found": true,
+    "title": "Distribution-free Calculation of the Standard Error of Chain Ladder Reserve Estimates",
+    "authors": [
+      "Mack, Thomas"
+    ],
+    "year": 1993,
+    "container": "ASTIN Bulletin",
+    "type": "journal-article",
+    "publisher": "Cambridge University Press (CUP)"
+  },
+  "10.2307/1912773": {
+    "found": true,
+    "title": "Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation",
+    "authors": [
+      "Engle, Robert F."
+    ],
+    "year": 1982,
+    "container": "Econometrica",
+    "type": "journal-article",
+    "publisher": "JSTOR"
+  },
+  "10.32604/cmc.2021.014918": {
+    "found": true,
+    "title": "Time Series Facebook Prophet Model and Python for COVID-19 Outbreak Prediction",
+    "authors": [
+      "Khayyat, Mashael",
+      "Laabidi, Kaouther",
+      "Almalki, Nada",
+      "Al-zahrani, Maysoon"
+    ],
+    "year": 2021,
+    "container": "Computers, Materials &amp; Continua",
+    "type": "journal-article",
+    "publisher": "Tech Science Press"
+  },
+  "10.3390/data10050073": {
+    "found": true,
+    "title": "A Data-Driven Approach to Tourism Demand Forecasting: Integrating Web Search Data into a SARIMAX Model",
+    "authors": [
+      "Lee, Geun-Cheol"
+    ],
+    "year": 2025,
+    "container": "Data",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  "10.3390/en17235860": {
+    "found": true,
+    "title": "A Regression-Based Method for Monthly Electric Load Forecasting in South Korea",
+    "authors": [
+      "Lee, Geun-Cheol"
+    ],
+    "year": 2024,
+    "container": "Energies",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  "10.3390/en18154135": {
+    "found": true,
+    "title": "Monthly Load Forecasting in a Region Experiencing Demand Growth: A Case Study of Texas",
+    "authors": [
+      "Hong, Jeong-Hee",
+      "Lee, Geun-Cheol"
+    ],
+    "year": 2025,
+    "container": "Energies",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  "10.3390/forecast6030038": {
+    "found": true,
+    "title": "Forecasting Container Throughput of Singapore Port Considering Various Exogenous Variables Based on SARIMAX Models",
+    "authors": [
+      "Lee, Geun-Cheol",
+      "Bang, June-Young"
+    ],
+    "year": 2024,
+    "container": "Forecasting",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  "10.3390/info12020050": {
+    "found": true,
+    "title": "Short-Term Electricity Load Forecasting with Machine Learning",
+    "authors": [
+      "Aguilar Madrid, Ernesto",
+      "Antonio, Nuno"
+    ],
+    "year": 2021,
+    "container": "Information",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  "10.3390/su14073984": {
+    "found": true,
+    "title": "Regression-Based Methods for Daily Peak Load Forecasting in South Korea",
+    "authors": [
+      "Lee, Geun-Cheol"
+    ],
+    "year": 2022,
+    "container": "Sustainability",
+    "type": "journal-article",
+    "publisher": "MDPI AG"
+  },
+  "10.5121/ijcsit.2020.12203": {
+    "found": true,
+    "title": "Application of Facebook's Prophet Algorithm for Successful Sales Forecasting Based on Real-world Data",
+    "authors": [
+      "Žunić, Emir",
+      "Korjenić, Kemal",
+      "Hodžić, Kerim",
+      "Đonko, Dženana"
+    ],
+    "year": 2020,
+    "container": "International Journal of Computer Science and Information Technology",
+    "type": "journal-article",
+    "publisher": "Academy and Industry Research Collaboration Center (AIRCC)"
+  },
+  "10.1093/biomet/65.2.297": {
+    "found": true,
+    "title": "On a measure of lack of fit in time series models",
+    "authors": [
+      "LJUNG, G. M.",
+      "BOX, G. E. P."
+    ],
+    "year": 1978,
+    "container": "Biometrika",
+    "type": "journal-article",
+    "publisher": "Oxford University Press (OUP)"
+  },
+  "10.2307/1268249": {
+    "found": true,
+    "title": "Detection of Influential Observation in Linear Regression",
+    "authors": [
+      "Cook, R. Dennis"
+    ],
+    "year": 1977,
+    "container": "Technometrics",
+    "type": "journal-article",
+    "publisher": "Informa UK Limited"
+  },
+  "10.2307/1911963": {
+    "found": true,
+    "title": "A Simple Test for Heteroscedasticity and Random Coefficient Variation",
+    "authors": [
+      "Breusch, T. S.",
+      "Pagan, A. R."
+    ],
+    "year": 1979,
+    "container": "Econometrica",
+    "type": "journal-article",
+    "publisher": "JSTOR"
+  },
+  "10.2307/1912934": {
+    "found": true,
+    "title": "A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity",
+    "authors": [
+      "White, Halbert"
+    ],
+    "year": 1980,
+    "container": "Econometrica",
+    "type": "journal-article",
+    "publisher": "JSTOR"
+  },
+  "10.2307/1913610": {
+    "found": true,
+    "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+    "authors": [
+      "Newey, Whitney K.",
+      "West, Kenneth D."
+    ],
+    "year": 1987,
+    "container": "Econometrica",
+    "type": "journal-article",
+    "publisher": "JSTOR"
+  },
+  "10.2307/2332325": {
+    "found": true,
+    "title": "Testing for Serial Correlation in Least Squares Regression. II",
+    "authors": [
+      "Durbin, J.",
+      "Watson, G. S."
+    ],
+    "year": 1951,
+    "container": "Biometrika",
+    "type": "journal-article",
+    "publisher": "JSTOR"
+  },
+  "10.2307/2332391": {
+    "found": true,
+    "title": "Testing for Serial Correlation in Least Squares Regression: I",
+    "authors": [
+      "Durbin, J.",
+      "Watson, G. S."
+    ],
+    "year": 1950,
+    "container": "Biometrika",
+    "type": "journal-article",
+    "publisher": "JSTOR"
+  },
+  "10.2307/2333709": {
+    "found": true,
+    "title": "An Analysis of Variance Test for Normality (Complete Samples)",
+    "authors": [
+      "Shapiro, S. S.",
+      "Wilk, M. B."
+    ],
+    "year": 1965,
+    "container": "Biometrika",
+    "type": "journal-article",
+    "publisher": "JSTOR"
+  },
+  "10.1198/073500102317351921": {
+    "found": true,
+    "title": "Macroeconomic Forecasting Using Diffusion Indexes",
+    "authors": [
+      "Stock, James H",
+      "Watson, Mark W"
+    ],
+    "year": 2002,
+    "container": "Journal of Business &amp; Economic Statistics",
+    "type": "journal-article",
+    "publisher": "Informa UK Limited"
+  }
+}

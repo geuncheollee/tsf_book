@@ -1,0 +1,475 @@
+Total unique citations: 138
+
+
+================================================================================
+FILE: 01_ch01_why_forecast.md  (5 citations)
+================================================================================
+
+[FERC & NERC (2021)]
+  Context: 미국 연방 에너지규제위원회(FERC)와 북미전력신뢰성공사(NERC)가 *합동 조사* 를 진행해 2021년 11월 *공식 보고서* (FERC & NERC, 2021)를 발표했습니다. 핵심 결론 중 하나는 — **"실제 수요가 ERCOT의 *겨울철 극한 시나리오 예측* 까지 *넘어섰다*"** 는 것이었습니다. *수요예측의 *꼬리 위험(tail risk)* 을 충분히 잡지 못한 것* 이 인프라 설계와 비상 운영의 *근본적 가정* 을 깨뜨렸습니다.
+
+[Busby et al. (2021)]
+  Context: Busby et al. (2021) *"Cascading risks: Understanding the 2021 winter blackout in Texas"* (*Energy Research & Social Science, 77*, 102106)는 이 사건을 *연쇄적 위험(cascading risk)* 의 교과서적 사례로 분석합니다. **(1) 기상 예측의 한계 + (2) 수요 예측의 꼬리 위험 과소평가 + (3) 가스·전력 부문 간 *상호 의존성* 의 모델링 부재** 가 *겹쳐 일어났을 때* 전체 시스템이 *동시 다발적으로 무너지
+
+[Hays (2004)]
+  Context: 이후 월마트는 *허리케인 경보가 발령되면 자동으로* 팝타르트(특히 딸기맛)·생수·손전등을 해당 지역 매장에 더 보내는 시스템을 만들었습니다. 이 사례는 *The New York Times* 2004년 11월 14일자 비즈니스 면 기사 *"What Wal-Mart Knows About Customers' Habits"* (Hays, 2004)에 자세히 소개되어 데이터 과학 분야의 *전설적 사례* 가 되었습니다.
+
+[Januschowski (2020)]
+  Context: 수십~수백만 SKU × 수백 개 FC × 365일을 *어떻게 한꺼번에 예측* 할까요? 아마존은 이를 위해 **DeepAR** 이라는 자체 모형을 개발했습니다. Salinas, Flunkert, Gasthaus, & Januschowski (2020) *"DeepAR: Probabilistic forecasting with autoregressive recurrent networks"* (*International Journal of Forecasting, 36*(3), 1181-1191)에 그 구조가 공개되어 있고, 현재 *AWS 
+
+[XGBoost (2016)]
+  Context: - 회귀 모형 (1805년 발명): **MAPE 2.01%** - *"작년 같은 달과 같다"* 라는 한 줄 단순법: **2.44%** - LSTM (2010년대 인공지능): 3.28% - XGBoost (2016): 3.50% - *최신* 트랜스포머 기반 *시계열 파운데이션 모델*: 약 3~5% (12장)
+
+================================================================================
+FILE: 02_ch02_time_series_face.md  (2 citations)
+================================================================================
+
+[Lee (2024)]
+  Context: 거의 *선형* 입니다. 공장이 많아질수록 연간 전력 소비도 많아집니다. 한국 전력 소비의 약 50%가 제조업에서 발생한다는 사실(Lee, 2024)을 정량적으로 확인하는 그림입니다.
+
+[Lee (2024)]
+  Context: 흥미로운 패턴입니다. **2020년 초** 의 락다운 시기에는 소비가 급격히 떨어집니다. 그러나 확진자 수가 계속 늘어도 *시간이 흐르면서* 소비는 회복됩니다. 이는 사람들이 새로운 상황에 적응한 결과로 해석됩니다(Lee, 2024). 그래서 코로나 영향을 모형에 넣을 때는 *log 변환된 확진자 수* (감쇠된 효과를 잘 잡는 형태)를 사용합니다.
+
+================================================================================
+FILE: 03_ch03_project_and_evaluation.md  (6 citations)
+================================================================================
+
+[Hyndman & Koehler (2006)]
+  Context: 분모에 *학습 데이터에서의 계절 단순법(seasonal naïve)의 평균 절대 오차* 가 있습니다. MASE < 1 이면 모형이 계절 단순법보다 좋고, > 1 이면 나쁘다는 뜻입니다(Hyndman & Koehler, 2006). 여러 다른 시계열에서의 성능을 비교할 때 매우 유용합니다.
+
+[Schwarz (1978)]
+  Context: Schwarz (1978)가 제안. AIC보다 *더 강한* 모수 페널티.
+
+[Burnham & Anderson (2002)]
+  Context: > 💡 **AIC vs BIC**: 작은 데이터에서는 AIC, *큰 데이터 + 해석 가능성 우선* 환경에서는 BIC가 권장됩니다(Burnham & Anderson, 2002). 본 책 7장의 ARIMA 차수 선택에서 두 지표를 모두 보고합니다.
+
+[Tashman (2000)]
+  Context: > 💡 **시계열 예측 분야의 합의**: Tashman (2000)의 종합 리뷰 *"Out-of-sample tests of forecasting accuracy"* 가 명시하듯, **예측 정확도의 *진정한 평가* 는 *반드시* 검증 데이터에서 이뤄져야 합니다**. 학습 데이터의 적합도(R², AIC)는 *모형 식별* 단계에서 후보를 좁히는 데 유용하지만, *최종 모형 선택* 의 결정은 *검증 정확도* 가 해야 합니다.
+
+[Friedman (2009)]
+  Context: 이 현상은 *Hastie, Tibshirani, & Friedman (2009)의 The Elements of Statistical Learning* 에서 **편향-분산 트레이드오프(bias-variance tradeoff)** 로 자세히 분석됩니다.
+
+[Hyndman & Athanasopoulos (2021)]
+  Context: 좋은 모형은 다음을 만족하는 *잔차(residual)* 를 남겨야 합니다(Hyndman & Athanasopoulos, 2021).
+
+================================================================================
+FILE: 04_ch04_simple_methods.md  (2 citations)
+================================================================================
+
+[Hyndman & Athanasopoulos (2021)]
+  Context: > **Hyndman & Athanasopoulos (2021)의 권고**: > *"단순한 모형을 베이스라인으로 두지 않은 어떤 모형 비교도 신뢰할 수 없다."*
+
+[Makridakis et al. (2020)]
+  Context: > **이 챕터가 알려준 것** > > 단순법은 "쉬워서 봐주는 것"이 아닙니다. *진짜로 강력하기 때문에* 봐야 합니다. 우리 데이터에서 단순한 *"작년 같은 달 그대로"* 가 MAPE 2.44% — 정교한 LSTM(3.28%)과 XGBoost(3.50%)를 *이깁니다.* > > **다음 회의에서 활용할 수 있는 3가지**: > > 1. *모든 모형 비교에 *Seasonal Naive를 베이스라인으로* 반드시 포함*. "복잡한 모형이 단순법을 못 이기면 *그 복잡한 모형은 폐기* 한다"는 원칙을 회사에 도입하세요. > 2. *"이
+
+================================================================================
+FILE: 05_ch05_holt_winters.md  (12 citations)
+================================================================================
+
+[Winters (1960)]
+  Context: 여기서 본격적인 시계열 예측 모형이 시작됩니다. Winters (1960)가 Holt의 모형에 계절 항을 추가했습니다.
+
+[Snyder (2008)]
+  Context: 세계 1위·2위 ERP 시스템인 **SAP APO** (Advanced Planner and Optimizer)와 **Oracle Demantra**는 *기본 수요예측 엔진* 으로 지수평활(SES, Holt, Holt-Winters)을 포함하고 있고, 전 세계 *수만 개 기업의 SCM* 이 그 엔진 위에서 돌아갑니다. 이는 Hyndman, Koehler, Ord, & Snyder (2008) *Forecasting with Exponential Smoothing: The State Space Approach* (Springer)에서
+
+[Kolassa (2022)]
+  Context: 특히 *유통* 분야의 종합 리뷰 — Fildes, Ma, & Kolassa (2022) *"Retail forecasting: research and practice"* (*International Journal of Forecasting, 38*(4), 1283-1318) — 는 *대형 마트·편의점·전자상거래의 자동 발주 시스템* 이 *수십만 SKU × 수천 점포* 의 시계열을 매일 처리해야 하는 환경에서 **지수평활이 *사실상 표준* 으로 자리잡았음** 을 보고합니다.
+
+[Snyder (2008)]
+  Context: Hyndman, Koehler, Ord, & Snyder (2008)는 *모든 지수평활 변형* 을 **상태공간 모형(state space model)** 으로 통일했습니다. 6글자 분류 **ETS** 를 씁니다.
+
+[Gardner & McKenzie (1985)]
+  Context: ### 5.7.3 *댐핑 추세 (Damped Trend)* — Gardner & McKenzie (1985)
+
+[Gardner & McKenzie (1985)]
+  Context: **해결**: Gardner & McKenzie (1985)의 *댐핑 파라미터* $\phi \in (0, 1]$:
+
+[Makridakis & Hibon (2000)]
+  Context: **산업적 채택**: M3 (Makridakis & Hibon, 2000)와 M4 (Makridakis et al., 2020) 대회에서 *댐핑 ETS가 매우 강력한 베이스라인* 으로 보고되었습니다.
+
+[Makridakis et al. (2020)]
+  Context: **산업적 채택**: M3 (Makridakis & Hibon, 2000)와 M4 (Makridakis et al., 2020) 대회에서 *댐핑 ETS가 매우 강력한 베이스라인* 으로 보고되었습니다.
+
+[Makridakis & Hibon (2000)]
+  Context: ### 사례 1 — *M3 대회* (Makridakis & Hibon, 2000)
+
+[Makridakis & Hibon (2000)]
+  Context: 3,003개 시계열 대회 *M3* 에서 *댐핑 ETS가 *가장 강력한 단일 모형*** 으로 꼽혔습니다. *Makridakis & Hibon (2000)* *"The M3-Competition: results, conclusions and implications"* (*International Journal of Forecasting, 16*(4), 451-476)의 핵심 발견:
+
+[Hyndman & Khandakar (2008)]
+  Context: R의 `forecast::ets()` 와 Python `statsmodels` ETS의 *모태가 된 알고리즘* (Hyndman & Khandakar, 2008). *데이터를 던지면 30개 ETS 중 AIC 최소를 자동 선택* — *비전문가의 빠른 베이스라인* 의 표준이 됨.
+
+[Croston (1972)]
+  Context: 지수평활의 변형 *Croston 방법* (Croston, 1972) 은 *간헐적 수요(intermittent demand)* 예측의 *산업 표준* 입니다. *스페어 부품, B2B 영업* 같이 *0이 자주 나오는 시계열* 에서 *60년 동안 *대체 불가능한 도구*** 로 사용됩니다 (*SBA = Syntetos-Boylan Approximation* 도 같은 계보).
+
+================================================================================
+FILE: 06_ch06_regression.md  (5 citations)
+================================================================================
+
+[Lee (2020)]
+  Context: #### ① Lee (2020). 교호작용을 고려한 회귀분석 기반의 일별 최대전력 수요예측. *경영경제연구, 42*(2).
+
+[Lee (2022)]
+  Context: #### ② Lee (2022). Regression-Based Methods for Daily Peak Load Forecasting in South Korea. *Sustainability, 14*(7), 3984.
+
+[Lee (2024)]
+  Context: #### ③ Lee (2024). A Regression-Based Method for Monthly Electric Load Forecasting in South Korea. *Energies, 17*(23), 5860.
+
+[Hong & Lee (2025)]
+  Context: #### ④ Hong & Lee (2025). Monthly Load Forecasting in a Region Experiencing Demand Growth: A Case Study of Texas. *Energies, 18*(15), 4135.
+
+[Lee & Han (2019)]
+  Context: 위 4편 + Lee & Han (2019) 동절기 논문까지 5편을 가로지르는 *5가지 원칙* 을 정리합니다.
+
+================================================================================
+FILE: 07_ch07_arima_family.md  (5 citations)
+================================================================================
+
+[Gunter & Zekan (2021)]
+  Context: **핵심 통찰**: "*항공 승객의 다수는 관광객*"(Gunter & Zekan, 2021) — 따라서 싱가포르 국제 관광객 수가 가장 강한 단일 외생변수.
+
+[Koo (2025)]
+  Context: **놀라운 결과**: 우리가 직접 실행한 SARIMAX의 MAPE 3.94%가 **Lee, Lee, & Koo (2025) 논문 Table 4와 정확히 일치** 합니다. **외생변수(국제 관광객 수) 1개의 추가만으로 MAPE가 16.24%에서 3.94%로 *76% 감소*** 합니다. 이것이 SARIMAX에서 외생변수의 진정한 힘입니다.
+
+[Lee & Bang (2024)]
+  Context: **Lee & Bang (2024). Forecasting, 6(3).** 데이터: `data/singapore_container.csv` (1995-2024, WTI·중국 수출량·코로나 포함).
+
+[Lee (2025)]
+  Context: **Lee (2025). Data, 10(5), 73.** 데이터: `data/singapore_visitors.csv` (Google Trends 검색 점수 포함).
+
+[Lee & Han (2020)]
+  Context: **Lee & Han (2020). 경영과학, 37(4).**
+
+================================================================================
+FILE: 08_ch08_prophet.md  (14 citations)
+================================================================================
+
+[BSTS (2014)]
+  Context: > 💡 **핵심 메시지** — *통계 기반 방법의 중요성을 기억해야 합니다*. 사람들이 흔히 *"통계 기반은 옛 방법이고 신경망·AI가 새 방법"* 이라고 생각하지만, *현재까지도 유명 기업이 *통계 기반 방법을 새로 개발* 하고 있다는 사실* 이 이를 반박합니다. *Meta(Facebook)의 Prophet*, *Uber의 Orbit*, *Amazon의 GluonTS의 베이지안 컴포넌트*, *Google의 베이지안 구조적 시계열 (BSTS, 2014)* 등 — 모두 *통계 기반* 입니다. > > 이 책에서 Prophet을 *기계학
+
+[Taylor & Letham (2018)]
+  Context: Prophet은 메타(구 페이스북)가 2017년 공개한 시계열 예측 라이브러리입니다(Taylor & Letham, 2018).
+
+[Taylor & Letham (2018)]
+  Context: 이 구조는 본질적으로 **일반화 가법 모형(GAM, Generalized Additive Model)** 의 시계열 특화 형태입니다(Taylor & Letham, 2018). *베이지안 추정(Stan 기반)*. 신경망은 *전혀 없습니다*.
+
+[Taylor & Letham (2018)]
+  Context: 그들의 답이 **Prophet** 이었습니다. *"분석가들이 모형 식별을 안 해도 되는 자동 시계열 도구"*. Taylor & Letham (2018) *"Forecasting at scale"* (*The American Statistician, 72*(1), 37-45)에 그 철학과 구조가 공개되어 있습니다.
+
+[Triebe et al. (2021)]
+  Context: - **NeuralProphet** (Triebe et al., 2021): Prophet 구조 + AR 컴포넌트 + 신경망. PyTorch. - **sktime** (Löning et al., 2019): scikit-learn 스타일의 통합 라이브러리. - **Darts** (Herzen et al., 2022): PyTorch 기반 통합 도구.
+
+[Herzen et al. (2022)]
+  Context: - **NeuralProphet** (Triebe et al., 2021): Prophet 구조 + AR 컴포넌트 + 신경망. PyTorch. - **sktime** (Löning et al., 2019): scikit-learn 스타일의 통합 라이브러리. - **Darts** (Herzen et al., 2022): PyTorch 기반 통합 도구.
+
+[Lee (2025)]
+  Context: **Lee (2025). A Data-Driven Approach to Tourism Demand Forecasting: Integrating Web Search Data into a SARIMAX Model. Data, 10(5), 73.**
+
+[Khayyat et al. (2021)]
+  Context: ### 8.7.2 *전염병 확산 예측* — Khayyat et al. (2021)
+
+[Al-Zahrani (2021)]
+  Context: Khayyat, Laabidi, Almalki, & Al-Zahrani (2021) *"Time series Facebook Prophet model and Python for COVID-19 outbreak prediction"* (*Computers, Materials & Continua, 67*(3), 3781-3793)은 사우디아라비아의 *COVID-19 일별 확진자 수* 를 Prophet으로 예측한 연구입니다.
+
+[Toharudin et al. (2023)]
+  Context: ### 8.7.3 *대기 환경 예측* — Toharudin et al. (2023)
+
+[Toharudin et al. (2023)]
+  Context: Toharudin et al. (2023) *"Employing long short-term memory and Facebook Prophet model in air temperature forecasting"* (*Communications in Statistics — Simulation and Computation, 52*(2), 279-290)은 *기온 시계열 예측* 에서 Prophet과 LSTM을 비교한 연구입니다.
+
+[Madrid & Antonio (2021)]
+  Context: ### 8.7.4 *전력 수요 예측* — Aguilar Madrid & Antonio (2021)
+
+[Madrid & Antonio (2021)]
+  Context: Aguilar Madrid & Antonio (2021) *"Short-term electricity load forecasting with machine learning"* (*Information, 12*(2), 50)에서 Prophet은 *XGBoost, RF, LGBM 등 ML 모형과 함께 벤치마크* 되었습니다. 일부 짧은-horizon 시나리오에서 Prophet이 *ML 모형을 능가* 했습니다 — 특히 *외부 입력 변수가 제한적* 인 상황에서.
+
+[Bojer & Meldgaard (2021)]
+  Context: ### 8.7.5 *대규모 비교 연구* — Bojer & Meldgaard (2021)
+
+================================================================================
+FILE: 09_ch09_feature_engineering.md  (10 citations)
+================================================================================
+
+[Assimakopoulos (2022)]
+  Context: 대회 결과는 Makridakis, Spiliotis, & Assimakopoulos (2022) *"M5 accuracy competition: Results, findings, and conclusions"* (*International Journal of Forecasting, 38*(4), 1346-1364)에서 공식 발표됐는데, 그 핵심 결과가 흥미롭습니다:
+
+[Lee & Han (2015)]
+  Context: **Lee & Han (2015). 한국산학기술학회논문지, 16(10).** 국내 도시가스 일별 수요 예측 연구는 *요일·기온이 유사한 과거 일자만* 회귀 학습에 사용하면 단순 회귀 대비 약 7% 개선됨을 보고했습니다.
+
+[Cleveland & Devlin (1988)]
+  Context: 이 아이디어는 *Locally Weighted Regression* (Cleveland & Devlin, 1988)이나 kNN 회귀와 같은 가족입니다. 본 책 9장의 트리 부스팅이 비슷한 일을 *자동으로* 한다는 점을 기억하면 좋습니다.
+
+[Bojer & Meldgaard (2021)]
+  Context: 피처 엔지니어링이 *모형 자체보다 더 큰 차이* 를 만든다는 사실은 학계의 일관된 발견입니다(Bojer & Meldgaard, 2021). 검증된 산업·대회 사례를 소개합니다.
+
+[Makridakis et al. (2022)]
+  Context: ### 9.7.1 *M5 우승 피처 레시피* — Makridakis et al. (2022)
+
+[Makridakis et al. (2022)]
+  Context: 본 책 10.5.1에서 본 *M5 Walmart 대회 우승 솔루션* 의 **피처 엔지니어링이 *우승의 결정적 비결*** 이었습니다 (Makridakis et al., 2022).
+
+[Bojer & Meldgaard (2021)]
+  Context: *Target Encoding* (또는 *Mean Encoding*) 은 *범주형 변수를 *그 범주의 평균 타깃 값으로* 대체* 하는 강력한 기법입니다. *Kaggle 시계열 대회의 사실상 표준* (Bojer & Meldgaard, 2021).
+
+[Kuhn & Johnson (2019)]
+  Context: ### 9.7.5 *피처 중요도가 *피처 선택을 정당화** — Kuhn & Johnson (2019)
+
+[Kuhn & Johnson (2019)]
+  Context: Kuhn & Johnson (2019) *Feature Engineering and Selection: A Practical Approach for Predictive Models* (CRC Press) 은 *피처 엔지니어링·선택의 종합 표준 교재* 입니다.
+
+[Bojer & Meldgaard (2021)]
+  Context: 그러나 *Bojer & Meldgaard (2021)* 의 분석은 *2020년대 초까지 Kaggle 시계열 대회에서 *수동 피처 + LightGBM* 이 *Transformer를 *일관되게* 능가*** 했음을 보였습니다. 2024년 *파운데이션 모델 (Chronos, TimesFM)* 의 등장으로 *상황이 변하고 있지만*, *작은~중간 데이터* 환경에서는 *수동 피처 엔지니어링이 여전히 표준*.
+
+================================================================================
+FILE: 10_ch10_tree_models.md  (13 citations)
+================================================================================
+
+[Breiman (2001)]
+  Context: ### 랜덤 포레스트(Random Forest) 배깅 + *각 분할에서 변수도 무작위로 일부만 사용* → 트리들 사이 상관 ↓ (Breiman, 2001).
+
+[Friedman (2001)]
+  Context: ### 그래디언트 부스팅(Gradient Boosting) 약한 모형을 *순차적으로* 적합. 각 단계에서 *이전까지의 잔차* 를 학습. 함수공간 경사하강법(Friedman, 2001).
+
+[Chen & Guestrin (2016)]
+  Context: ### XGBoost 정규화 항 추가, 2차 도함수 사용, 효율적 병렬 트리 구축(Chen & Guestrin, 2016).
+
+[Ke et al. (2017)]
+  Context: ### LightGBM GOSS(Gradient-based One-Side Sampling) + EFB(Exclusive Feature Bundling)로 학습 속도 크게 개선. leaf-wise 트리 성장(Ke et al., 2017).
+
+[Assimakopoulos (2022)]
+  Context: Makridakis, Spiliotis, & Assimakopoulos (2022)의 공식 발표(*International Journal of Forecasting, 38*(4), 1346-1364)에 따르면, **M5 대회의 상위 50개 팀 중 *대부분이 LightGBM 또는 XGBoost를 핵심* 으로 사용**했습니다. 전통적 통계 모형(ARIMA, ETS)은 *상위권에 거의 없었고*, 딥러닝(LSTM, Transformer)도 *생각보다 적었습니다*.
+
+[Nielsen (2019)]
+  Context: 서울 따릉이 시간대별 대여량 같은 데이터에서는 XGBoost/LightGBM이 ETS/SARIMA를 크게 앞섭니다(Nielsen, 2019).
+
+[Makridakis et al. (2022)]
+  Context: ### 10.5.1 **M5 Forecasting Competition** (Walmart) — Makridakis et al. (2022)
+
+[Bojer & Meldgaard (2021)]
+  Context: ### 10.5.2 **Kaggle 시계열 대회 종합 분석** — Bojer & Meldgaard (2021)
+
+[Bojer & Meldgaard (2021)]
+  Context: Bojer & Meldgaard (2021) *"Kaggle forecasting competitions: An overlooked learning opportunity"* (*International Journal of Forecasting, 37*(2), 587-603)는 *2014~2020년 Kaggle 시계열 대회 25개* 를 종합 분석했습니다.
+
+[Massaoudi et al. (2021)]
+  Context: ### 10.5.3 **단기 전력 부하 예측** — Massaoudi et al. (2021)
+
+[Abu-Rub (2021)]
+  Context: Massaoudi, Refaat, Chihi, Trabelsi, Oueslati, & Abu-Rub (2021) *"A novel stacked generalization ensemble-based hybrid LGBM-XGB-MLP model for short-term load forecasting"* (*Energy, 214*, 118874)는 단기(STLF) 전력 수요 예측에서 *LightGBM + XGBoost + MLP의 스택 앙상블* 을 제안했습니다.
+
+[Ensafi et al. (2022)]
+  Context: ### 10.5.4 **소매 수요 예측 비교 연구** — Ensafi et al. (2022)
+
+[Shah (2022)]
+  Context: Ensafi, Amin, Zhang, & Shah (2022) *"Time-series forecasting of seasonal items sales using machine learning — A comparative analysis"* (*International Journal of Information Management Data Insights, 2*(1), 100058)는 *소매 시즌 상품* 시계열에서 *Prophet, SARIMA, LSTM, XGBoost, LightGBM* 을 직접 비교했습니다.
+
+================================================================================
+FILE: 11_ch11_neural_nets.md  (20 citations)
+================================================================================
+
+[Hochreiter & Schmidhuber (1997)]
+  Context: Hochreiter & Schmidhuber (1997)가 제안. RNN의 vanishing gradient 문제를 *셀 상태* 와 *세 개의 게이트* 로 해결.
+
+[Cho et al. (2014)]
+  Context: Cho et al. (2014). LSTM과 비슷한 성능을 더 적은 파라미터로. 게이트가 2개(update, reset)로 단순화.
+
+[Januschowski (2020)]
+  Context: Salinas, Flunkert, Gasthaus, & Januschowski (2020) *"DeepAR: Probabilistic forecasting with autoregressive recurrent networks"* (*International Journal of Forecasting, 36*(3), 1181-1191)는 아마존 연구진이 발표한 *시계열 LSTM 변형 모형* 입니다. 핵심 아이디어는 **수백만 개의 시계열을 *하나의 모형* 으로 *공동 학습* 한다** 는 것입니다.
+
+[Smyl (2020)]
+  Context: 우버(Uber)의 *Slawek Smyl* 이 제출한 **ES-RNN**(Exponential Smoothing + RNN)이 우승했습니다. 그 구조가 Smyl (2020) *"A hybrid method of exponential smoothing and recurrent neural networks for time series forecasting"* (*International Journal of Forecasting, 36*(1), 75-85)에 공개되어 있습니다.
+
+[Vaswani et al. (2017)]
+  Context: - **1D-CNN**: 시계열에 합성곱을 적용해 지역적 패턴 학습. WaveNet(van den Oord et al., 2016). - **Transformer** (Vaswani et al., 2017): Attention 기반. 시계열용 변형: **Informer** (Zhou et al., 2021), **TFT** (Lim et al., 2021), **PatchTST** (Nie et al., 2023). - **N-BEATS** (Oreshkin et al., 2020): 잔차 블록 스택만으로 다양한 시계열 표현.
+
+[Zhou et al. (2021)]
+  Context: - **1D-CNN**: 시계열에 합성곱을 적용해 지역적 패턴 학습. WaveNet(van den Oord et al., 2016). - **Transformer** (Vaswani et al., 2017): Attention 기반. 시계열용 변형: **Informer** (Zhou et al., 2021), **TFT** (Lim et al., 2021), **PatchTST** (Nie et al., 2023). - **N-BEATS** (Oreshkin et al., 2020): 잔차 블록 스택만으로 다양한 시계열 표현.
+
+[Lim et al. (2021)]
+  Context: - **1D-CNN**: 시계열에 합성곱을 적용해 지역적 패턴 학습. WaveNet(van den Oord et al., 2016). - **Transformer** (Vaswani et al., 2017): Attention 기반. 시계열용 변형: **Informer** (Zhou et al., 2021), **TFT** (Lim et al., 2021), **PatchTST** (Nie et al., 2023). - **N-BEATS** (Oreshkin et al., 2020): 잔차 블록 스택만으로 다양한 시계열 표현.
+
+[Nie et al. (2023)]
+  Context: - **1D-CNN**: 시계열에 합성곱을 적용해 지역적 패턴 학습. WaveNet(van den Oord et al., 2016). - **Transformer** (Vaswani et al., 2017): Attention 기반. 시계열용 변형: **Informer** (Zhou et al., 2021), **TFT** (Lim et al., 2021), **PatchTST** (Nie et al., 2023). - **N-BEATS** (Oreshkin et al., 2020): 잔차 블록 스택만으로 다양한 시계열 표현.
+
+[Oreshkin et al. (2020)]
+  Context: - **1D-CNN**: 시계열에 합성곱을 적용해 지역적 패턴 학습. WaveNet(van den Oord et al., 2016). - **Transformer** (Vaswani et al., 2017): Attention 기반. 시계열용 변형: **Informer** (Zhou et al., 2021), **TFT** (Lim et al., 2021), **PatchTST** (Nie et al., 2023). - **N-BEATS** (Oreshkin et al., 2020): 잔차 블록 스택만으로 다양한 시계열 표현.
+
+[Hong & Lee (2025)]
+  Context: **Hong & Lee (2025). Monthly Load Forecasting in a Region Experiencing Demand Growth: A Case Study of Texas. Energies, 18(15), 4135.**
+
+[Hong & Lee (2025)]
+  Context: - Texas는 ERCOT가 주의 90% 부하를 단일 운영하는 지역. AI 데이터센터 건설이 부하 패턴 자체를 변화시키고 있음. - IEA에 따르면 단일 AI 데이터센터가 가정 10만 호 분량의 전력을 소비할 수 있음 (Hong & Lee, 2025). - 모형 비교 (12개월 horizon, 2023·2024 각각 예측): 회귀 vs HW, SARIMA, Prophet, RNN, LSTM, **Transformer**, RF, LightGBM, XGBoost.
+
+[ES-RNN (2020)]
+  Context: ### 11.8.1 **Uber의 M4 우승** — Smyl ES-RNN (2020)
+
+[Competition (2018)]
+  Context: 가장 결정적인 신경망 시계열 성공 사례는 *M4 Forecasting Competition (2018)* 입니다. *100,000개 다양한 시계열* 을 *Uber의 데이터 사이언티스트 Slawek Smyl* 이 **ES-RNN** (Exponential Smoothing + RNN 하이브리드) 로 우승했습니다 (Smyl, 2020, *International Journal of Forecasting, 36*(1), 75-85).
+
+[Salinas et al. (2020)]
+  Context: ### 11.8.2 **Amazon의 DeepAR** — Salinas et al. (2020)
+
+[Lai et al. (2018)]
+  Context: ### 11.8.3 **LSTNet** — Lai et al. (2018) SIGIR
+
+[Liu (2018)]
+  Context: Lai, Chang, Yang, & Liu (2018) *"Modeling long- and short-term temporal patterns with deep neural networks"* (*SIGIR 2018*)는 **LSTNet** (CNN + RNN + Skip-RNN + AR) 을 제안했습니다.
+
+[Lim et al. (2021)]
+  Context: ### 11.8.4 **Temporal Fusion Transformer** — Lim et al. (2021)
+
+[Pfister (2021)]
+  Context: Lim, Arık, Loeff, & Pfister (2021) *"Temporal fusion transformers for interpretable multi-horizon time series forecasting"* (*International Journal of Forecasting, 37*(4), 1748-1764)는 *해석 가능한* Transformer 기반 시계열 예측을 제안했습니다.
+
+[Ozbayoglu (2020)]
+  Context: ### 11.8.5 **금융 시계열 딥러닝** — Sezer, Gudelek, & Ozbayoglu (2020)
+
+[Ozbayoglu (2020)]
+  Context: Sezer, Gudelek, & Ozbayoglu (2020) *"Financial time series forecasting with deep learning: A systematic literature review: 2005-2019"* (*Applied Soft Computing, 90*, 106181)는 *금융 시계열 딥러닝의 종합 리뷰* 입니다.
+
+================================================================================
+FILE: 12_ch12_foundation_models.md  (13 citations)
+================================================================================
+
+[Vaswani et al. (2017)]
+  Context: 네 모델 모두 다음 구조를 공유: - **Transformer 백본** (Vaswani et al., 2017) - **다양한 도메인의 대규모 시계열** 로 사전훈련 (전력, 교통, 금융, 기상, 매출) - 새 시계열의 *과거 구간을 컨텍스트* 로 받고 미래를 출력
+
+[Ansari et al. (2024)]
+  Context: Ansari et al. (2024)은 시계열을 *언어 모델에게 익숙한 형태* 로 가공: 연속값을 양자화(quantize)해 토큰화 → T5 또는 GPT 계열 LM을 시계열로 사전훈련.
+
+[Ansari et al. (2024)]
+  Context: 핵심 결과: 27개 벤치마크에서 zero-shot으로 강한 베이스라인과 동등 또는 우수 (Ansari et al., 2024).
+
+[Das et al. (2024)]
+  Context: Das et al. (2024): *patch-based decoder-only Transformer* 를 100B 시계열 데이터로 사전훈련. 모델 사이즈가 비교적 작으면서도(200M 파라미터) 강한 zero-shot 성능.
+
+[Woo et al. (2024)]
+  Context: Woo et al. (2024): **any-variate** (가변 차원) 입력을 지원하는 모델. 단변량/다변량을 같은 모델로 처리.
+
+[Amazon (2024)]
+  Context: ### 12.8.1 **Chronos — Amazon (2024)**
+
+[Ansari et al. (2024)]
+  Context: Ansari et al. (2024) *"Chronos: Learning the language of time series"* (*arXiv:2403.07815*)에서 Chronos를 *27개 공개 벤치마크 데이터셋* 에 적용해 평가했습니다.
+
+[Google (2024)]
+  Context: ### 12.8.2 **TimesFM — Google (2024)**
+
+[Zhou (2024)]
+  Context: Das, Kong, Sen, & Zhou (2024) *"A decoder-only foundation model for time-series forecasting"* (*arXiv:2310.10688*)는 Google이 200B 시점의 *광범위한 시계열로 사전 학습* 한 *디코더 전용 Transformer* 입니다.
+
+[Salesforce (2024)]
+  Context: ### 12.8.3 **Moirai — Salesforce (2024)**
+
+[Sahoo (2024)]
+  Context: Woo, Liu, Kumar, Xiong, Savarese, & Sahoo (2024) *"Unified training of universal time series forecasting transformers"* (*ICML 2024*)는 *LOTSA (Large-scale Open Time Series Archive) 27B 관측치* 로 학습한 *통합 Transformer* 입니다.
+
+[Gruver et al. (2023)]
+  Context: ### 12.8.4 **LLM을 zero-shot 시계열 예측기로** — Gruver et al. (2023)
+
+[Wilson (2023)]
+  Context: Gruver, Finzi, Qiu, & Wilson (2023) *"Large language models are zero-shot time series forecasters"* (*NeurIPS 2023*)는 *시계열 학습 없는 *순수 LLM (GPT-3, LLaMA)*** 을 시계열을 *문자열* 로 변환해 예측에 사용한 연구입니다.
+
+================================================================================
+FILE: 13_ch13_casebook.md  (16 citations)
+================================================================================
+
+[Modi (2021)]
+  Context: 2021년 2월 13-17일, 북극 한파가 Texas를 강타했습니다. *Doss-Gollin, Farnham, Lall, & Modi (2021)* *"How unprecedented was the February 2021 Texas cold snap?"* (*Environmental Research Letters, 16*(6), 064056)는 이 한파가 *30년 만의 최저* 기온이었지만 *역사적으로 *전례 없는 정도* 는 아니었다* 고 분석합니다 — 즉 *예측 가능했어야 할* 범위였습니다.
+
+[FERC & NERC (2021)]
+  Context: 미국 *FERC와 NERC의 합동 조사 보고서* (FERC & NERC, 2021) *"The February 2021 Cold Weather Outages in Texas and the South Central United States"* 는 *수요 예측의 꼬리 위험 모델링 부족* 을 핵심 원인 중 하나로 명시합니다.
+
+[Busby et al. (2021)]
+  Context: *Busby et al. (2021)* *"Cascading risks: Understanding the 2021 winter blackout in Texas"* (*Energy Research & Social Science, 77*, 102106)는 이를 **(1) 기상 예측의 한계 + (2) 수요 예측의 꼬리 위험 과소평가 + (3) 가스·전력 부문 *상호 의존성* 의 모델링 부재** 가 *연쇄적으로 폭발한* 사례로 분석합니다. 본 책 14장의 *예측구간(prediction interval)* 의 가치가 *극단적으로* 드러난 사
+
+[Hong & Lee (2025)]
+  Context: IEA에 따르면 *단일 AI 데이터센터가 가정 10만 호 분량의 전력* 을 소비할 수 있습니다(Hong & Lee, 2025).
+
+[Taylor (2010)]
+  Context: 영국 전력망 운영사 *National Grid ESO* 는 *반시간(half-hour) 단위* 의 전력 수요 예측을 *365일 24시간 운영* 합니다. 학술적 평가는 Taylor (2010) *"Triple seasonal methods for short-term electricity demand forecasting"* (*European Journal of Operational Research, 204*(1), 139-152)에서 자세히 다뤄집니다. **일별·주별·연별 *3중 계절성을 동시에* 모델링** 하는 변형 ETS가 사용
+
+[Han, J. (2015)]
+  Context: **출처**: Lee, G.-C., & Han, J. (2015). *한국산학기술학회논문지, 16*(10), 6860-6868.
+
+[Han, J. (2020)]
+  Context: **출처**: Lee, G.-C., & Han, J. (2020). *경영과학, 37*(4), 67-78.
+
+[Koo (2025)]
+  Context: 국제항공운송협회(*IATA*)는 *연 2회 글로벌 항공 수요 전망(20-Year Passenger Forecast)* 을 발표하며 *2037년에 글로벌 여객 82억 명* 이라는 추정을 제시했습니다 (IATA, 2018 Annual Passenger Forecast). 이는 *Lee, Lee, & Koo (2025)* 논문의 도입부에도 인용됩니다. *Airbus·Boeing의 신규 항공기 주문 전략, 공항 확장 계획* 모두 이 전망에 기반합니다.
+
+[Assimakopoulos (2022)]
+  Context: #### 결과 공식 보고서 *Makridakis, Spiipoltis, & Assimakopoulos (2022). M5 accuracy competition: Results, findings, and conclusions. International Journal of Forecasting, 38(4), 1346-1364* 에 따르면:
+
+[Gallien, J. (2010)]
+  Context: **출처**: Caro, F., & Gallien, J. (2010). *Operations Research, 58*(2), 257-273. / (2012). *Operations Research, 60*(6), 1404-1422.
+
+[Kolassa, S. (2022)]
+  Context: #### 출처 (종합 리뷰) Fildes, R., Ma, S., & Kolassa, S. (2022). Retail forecasting: research and practice. *International Journal of Forecasting, 38*(4), 1283-1318.
+
+[Hays (2004)]
+  Context: #### 글로벌 사례 — Walmart Pop-Tarts *New York Times* 2004년 11월 14일 1면 비즈니스 기사 *"What Wal-Mart Knows About Customers' Habits"* (Hays, 2004)의 *전설적 사례*. **허리케인 경보 시 팝타르트 판매 7배 증가** — 자동 재배치 시스템 구축.
+
+[Bass (1969)]
+  Context: **출처**: Bass (1969); Mahajan, Muller, & Bass (1990). New product diffusion models in marketing: A review and directions for research. *Journal of Marketing, 54*(1), 1-26.
+
+[Bass (1990)]
+  Context: **출처**: Bass (1969); Mahajan, Muller, & Bass (1990). New product diffusion models in marketing: A review and directions for research. *Journal of Marketing, 54*(1), 1-26.
+
+[Whang (1997)]
+  Context: 자동차 산업은 *부품 1개의 수요 변동이 공급망을 *증폭되어 전달* 되는 Bullwhip Effect* 의 대표 사례. Lee, Padmanabhan, & Whang (1997) *"Information distortion in a supply chain: The bullwhip effect"* (*Management Science, 43*(4), 546-558)의 분석 대상.
+
+[Taylor & Letham (2018)]
+  Context: 본 책 11장에서 만난 Prophet의 *탄생 스토리*. Taylor & Letham (2018) *"Forecasting at scale"* (*The American Statistician, 72*(1), 37-45)에 명시됩니다.
+
+================================================================================
+FILE: 14_ch14_in_practice.md  (15 citations)
+================================================================================
+
+[Bates & Granger (1969)]
+  Context: #### Bates & Granger (1969) — 50년의 기초
+
+[Bates & Granger (1969)]
+  Context: 예측 결합(forecast combination)의 *고전 출발점* 은 **Bates & Granger (1969)** *"The combination of forecasts"* (*Operational Research Quarterly, 20*(4), 451-468)입니다.
+
+[Petropoulos et al. (2022)]
+  Context: #### Petropoulos et al. (2022) — *50년 뒤의 합의*
+
+[Petropoulos et al. (2022)]
+  Context: 50년 뒤의 종합 리뷰 **Petropoulos et al. (2022)** *"Forecasting: theory and practice"* (*International Journal of Forecasting, 38*(3), 705-871, *46명 저자 공동 집필*)는 *조합(combination)이 단일 모형보다 우월하다는 것이 이제 *예측 분야의 합의** 라고 결론지었습니다.
+
+[Wolpert (1992)]
+  Context: *"여러 종류의 모형 + 메타 학습자"*. Wolpert (1992) *"Stacked generalization"* (*Neural Networks, 5*(2), 241-259)이 원전.
+
+[Smyl (2020)]
+  Context: #### 대표 하이브리드 — Uber의 M4 우승 *ES-RNN* (Smyl, 2020)
+
+[Makridakis et al. (2020)]
+  Context: #### 사례 1 — *M4 대회* (Makridakis et al., 2020)
+
+[Makridakis et al. (2022)]
+  Context: #### 사례 2 — *M5 대회* (Makridakis et al., 2022)
+
+[Prize (2009)]
+  Context: Netflix Prize (2009)에서 우승팀 *BellKor's Pragmatic Chaos* 가 *107개 모형의 블렌딩* 으로 우승. *블렌딩(blending)* 은 *out-of-fold 예측* 을 *메타 학습자가 결합* 하는 방식(스태킹의 변형). *조합 전략의 산업적 위력* 의 상징적 사례.
+
+[Montero-Manso et al. (2020)]
+  Context: Montero-Manso et al. (2020) *"FFORMA: Feature-based forecast model averaging"* (*International Journal of Forecasting, 36*(1), 86-92)는 *M4 대회 2위* 솔루션을 학술 논문화했습니다.
+
+[Petropoulos et al. (2022)]
+  Context: 모든 조합이 좋은 건 아닙니다. *Petropoulos et al. (2022)* 도 명시한 *조합 실패 시그니처*:
+
+[Wallace & Stahl (2008)]
+  Context: P&G는 1990-2000년대 *S&OP(Sales and Operations Planning)* 를 *공급망 표준 프로세스* 로 정착시킨 회사 중 하나입니다. Wallace & Stahl (2008) *Sales & Operations Planning: The How-To Handbook* (3rd ed.)에서 그 구조가 상세히 설명됩니다.
+
+[Whang (1997)]
+  Context: 이게 왜 그렇게 중요한가? Lee, Padmanabhan, & Whang (1997) *"Information distortion in a supply chain: The bullwhip effect"* (*Management Science, 43*(4), 546-558)이 보여줬듯, *부서마다 다른 예측을 가지면* 공급망 전체에 **Bullwhip Effect**(작은 수요 변동이 공급망 상류로 갈수록 *증폭되는 현상*)가 발생합니다. *낭비, 재고 과잉, 결품* 의 근원이 *예측의 불일치* 인 것이지요.
+
+[Wallace & Stahl (2008)]
+  Context: 수요계획에서 *Sales and Operations Planning (S&OP)* 은 영업·운영·재무·생산이 한자리에서 같은 예측을 보고 의사결정하는 프로세스입니다(Wallace & Stahl, 2008).
+
+[Fildes & Goodwin (2007)]
+  Context: **모형 예측 + 인적 조정** 이 표준입니다. 영업 담당의 "다음 분기 큰 고객 잡을 가능성" 정보는 모형이 모르는 정보입니다. 이 조정 과정을 **judgmental adjustment** 라고 부르며, 너무 많은 조정은 정확도를 *떨어뜨린다* 는 사실이 일관되게 보고됩니다(Fildes & Goodwin, 2007).
+
+
+Total: 138 unique body citations across 14 chapters
