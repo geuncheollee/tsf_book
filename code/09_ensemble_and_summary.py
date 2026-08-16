@@ -23,18 +23,18 @@ for p in RES.glob("model_*.json"):
 # 한국어 표시 이름
 labels = {
     "mean": "Mean",
-    "naive": "Naïve",
+    "naive": "Naive",
     "drift": "Drift",
-    "snaive": "Seasonal Naïve",
+    "snaive": "Seasonal Naive",
     "ses": "SES",
     "holt": "Holt",
     "hw_add": "HW (가법)",
     "hw_mul": "HW (승법)",
-    "reg_m1": "회귀 M1 (추세)",
-    "reg_m2": "회귀 M2 (+계절)",
-    "reg_m3": "회귀 M3 (+자기상관)",
-    "reg_m4": "회귀 M4 (+기온외)",
-    "reg_m5": "회귀 M5 (전체)",
+    "reg_r1": "회귀 R1 (추세)",
+    "reg_r2": "회귀 R2 (+계절)",
+    "reg_r3": "회귀 R3 (+자기상관)",
+    "reg_r4": "회귀 R4 (+기온외)",
+    "reg_r5": "회귀 R5 (전체)",
     "ar1": "AR(1)",
     "ma1": "MA(1)",
     "arma11": "ARMA(1,1)",
@@ -48,6 +48,7 @@ labels = {
     "rnn": "RNN",
     "lstm": "LSTM",
     "prophet": "Prophet",
+    "prophet_exog": "Prophet + 외생변수",
 }
 
 # 앙상블: HW(승법) + RNN, HW(승법) + LSTM, HW(승법) + LightGBM 등
@@ -113,7 +114,7 @@ plt.savefig(FIG/"fig_14_01_all_models.png"); plt.close()
 categories = {
     "단순법": ["mean", "naive", "drift", "snaive"],
     "지수평활": ["ses", "holt", "hw_add", "hw_mul"],
-    "회귀": ["reg_m1","reg_m2","reg_m3","reg_m4","reg_m5"],
+    "회귀": ["reg_r1","reg_r2","reg_r3","reg_r4","reg_r5"],
     "ARIMA 계열": ["ar1","ma1","arma11","arima111","sarima","sarimax"],
     "기계학습": ["rf","xgb","lgbm"],
     "딥러닝": ["rnn","lstm"],
@@ -150,7 +151,7 @@ ax.plot(valid.index, fc_of("hw_mul"), color="#3498db", lw=1.6, ls="--", label=f"
 ax.plot(valid.index, fc_of("sarimax"), color="#9b59b6", lw=1.6, ls="--", label=f"SARIMAX ({all_models['sarimax']['MAPE']:.2f}%)")
 ax.plot(valid.index, fc_of("lgbm"), color="#e67e22", lw=1.6, ls="--", label=f"LightGBM ({all_models['lgbm']['MAPE']:.2f}%)")
 ax.plot(valid.index, fc_of("lstm"), color="#e74c3c", lw=1.6, ls="--", label=f"LSTM ({all_models['lstm']['MAPE']:.2f}%)")
-ax.plot(valid.index, fc_of("reg_m5"), color="#27ae60", lw=2.4, label=f"회귀 M5 ({all_models['reg_m5']['MAPE']:.2f}%)")
+ax.plot(valid.index, fc_of("reg_r5"), color="#27ae60", lw=2.4, label=f"회귀 R5 ({all_models['reg_r5']['MAPE']:.2f}%)")
 ax.set_title("주요 모형의 24개월 예측 비교")
 ax.set_ylabel("소비량 (GWh)")
 ax.legend(loc="upper left", fontsize=9, ncol=2); ax.grid(alpha=0.3)

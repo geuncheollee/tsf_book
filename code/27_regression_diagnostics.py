@@ -1,4 +1,4 @@
-"""27_regression_diagnostics.py - 한국 월별 전력 M5 회귀의 5단계 진단 *실제 실행*.
+"""27_regression_diagnostics.py - 한국 월별 전력 R5 회귀의 5단계 진단 *실제 실행*.
 
 본 책 6.8절의 *진단 5단계* 결과 수치를 *실제로 계산* 해서 책 본문의 주장이
 *검증된 사실* 임을 확보한다.
@@ -33,16 +33,17 @@ try:
 except Exception:
     pass
 
-DATA = Path(r"D:/Research/TSF/data/kor_monthly_load.csv")
-OUT = Path(r"D:/Research/TSF/figures")
-OUT.mkdir(exist_ok=True)
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "kor_monthly_load.csv"
+OUT = ROOT / "figures"
+OUT.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_csv(DATA, parse_dates=["date"]).set_index("date")
 df = df.sort_index()
 print(f"Data: {df.shape}, range {df.index.min().date()} ~ {df.index.max().date()}")
 print(df.head())
 
-# M5 변수 셋업
+# R5 변수 셋업
 df["month"] = df.index.month
 # month dummies
 month_dummies = pd.get_dummies(df["month"], prefix="m", drop_first=True).astype(float)
@@ -76,16 +77,16 @@ X_with_t.insert(0, "t", np.arange(len(X_with_t)))
 X_no_t = sm.add_constant(X_no_t)
 X_with_t = sm.add_constant(X_with_t)
 
-# M5 (t 제거 버전)
-m5 = sm.OLS(y, X_no_t).fit()
-resid = m5.resid
+# R5 (t 제거 버전)
+r5 = sm.OLS(y, X_no_t).fit()
+resid = r5.resid
 
 print("\n" + "="*70)
-print("M5 OLS 회귀 결과 요약")
+print("R5 OLS 회귀 결과 요약")
 print("="*70)
-print(f"R-squared: {m5.rsquared:.4f}")
-print(f"Adj R-squared: {m5.rsquared_adj:.4f}")
-print(f"F-statistic: {m5.fvalue:.2f}, p-value: {m5.f_pvalue:.4g}")
+print(f"R-squared: {r5.rsquared:.4f}")
+print(f"Adj R-squared: {r5.rsquared_adj:.4f}")
+print(f"F-statistic: {r5.fvalue:.2f}, p-value: {r5.f_pvalue:.4g}")
 
 print("\n" + "="*70)
 print("진단 1: 자기상관")
@@ -107,15 +108,15 @@ print("  → p > 0.05: 정규성 기각 못함 (정규에 가까움)" if sw_p > 
 print("\n" + "="*70)
 print("진단 3: 등분산성")
 print("="*70)
-bp_stat, bp_p, bp_f, bp_fp = het_breuschpagan(resid, m5.model.exog)
+bp_stat, bp_p, bp_f, bp_fp = het_breuschpagan(resid, r5.model.exog)
 print(f"Breusch-Pagan: LM stat = {bp_stat:.2f},  p = {bp_p:.4f}")
-white_stat, white_p, white_f, white_fp = het_white(resid, m5.model.exog)
+white_stat, white_p, white_f, white_fp = het_white(resid, r5.model.exog)
 print(f"White:         LM stat = {white_stat:.2f},  p = {white_p:.4f}")
 
 print("\n" + "="*70)
 print("진단 4: 다중공선성 (VIF)")
 print("="*70)
-print("\n[Case A] M5 (t 제거)")
+print("\n[Case A] R5 (t 제거)")
 print("-" * 50)
 for i, col in enumerate(X_no_t.columns):
     if col == "const":
@@ -129,7 +130,7 @@ for i, col in enumerate(X_no_t.columns):
 
 print("\n[Case B] t 포함 (비교)")
 print("-" * 50)
-m5_with_t = sm.OLS(y, X_with_t).fit()
+r5_with_t = sm.OLS(y, X_with_t).fit()
 for i, col in enumerate(X_with_t.columns):
     if col == "const":
         continue
@@ -143,13 +144,13 @@ for i, col in enumerate(X_with_t.columns):
 print("\n" + "="*70)
 print("진단 5: 영향력 진단")
 print("="*70)
-infl = OLSInfluence(m5)
+infl = OLSInfluence(r5)
 cook_raw = infl.cooks_distance[0]
 lev_raw = infl.hat_matrix_diag
 # numpy array로 통일
 cook = np.asarray(cook_raw)
 lev = np.asarray(lev_raw)
-p = m5.model.exog.shape[1]
+p = r5.model.exog.shape[1]
 n = len(cook)
 threshold_cook = 4 / n
 threshold_lev = 2 * p / n
@@ -180,7 +181,7 @@ results = {
     "2. 정규성 (Shapiro-Wilk)":   f"p={sw_p:.3f} {'pass' if sw_p > 0.05 else 'check'}",
     "3. 등분산성 (Breusch-Pagan)": f"p={bp_p:.3f} {'pass' if bp_p > 0.05 else 'fail'}",
     "3. 등분산성 (White)":         f"p={white_p:.3f} {'pass' if white_p > 0.05 else 'fail'}",
-    "4. 다중공선성":               f"t 포함 시 VIF>10, M5에서 t 제거 후 ok",
+    "4. 다중공선성":               f"t 포함 시 VIF>10, R5에서 t 제거 후 ok",
     "5. 영향력 (Cook > 4/n)":      f"{len(flagged_cook)}/{n} 관측치 주목",
 }
 for k, v in results.items():
@@ -199,10 +200,10 @@ try:
     fig, axes = plt.subplots(1, 2, figsize=(13, 4))
     axes[0].plot(train.index, resid)
     axes[0].axhline(0, color="k", lw=0.5)
-    axes[0].set_title("M5 residuals over time")
+    axes[0].set_title("R5 residuals over time")
     axes[0].grid(alpha=0.3)
     plot_acf(resid, lags=24, ax=axes[1])
-    axes[1].set_title("ACF of M5 residuals")
+    axes[1].set_title("ACF of R5 residuals")
     plt.tight_layout()
     plt.savefig(OUT/"fig_06_diag_01_resid_acf.png", dpi=150, bbox_inches="tight")
     plt.close()
@@ -222,7 +223,7 @@ try:
 
     # Fig 3: Fitted vs residuals
     fig, ax = plt.subplots(figsize=(7, 4))
-    ax.scatter(m5.fittedvalues, resid, alpha=0.6)
+    ax.scatter(r5.fittedvalues, resid, alpha=0.6)
     ax.axhline(0, color="k", lw=0.5)
     ax.set_xlabel("Fitted values"); ax.set_ylabel("Residuals")
     ax.set_title("Fitted vs Residuals (homoscedasticity check)")

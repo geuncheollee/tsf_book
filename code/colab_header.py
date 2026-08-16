@@ -1,62 +1,52 @@
-"""
-colab_header.py — 모든 챕터 노트북의 첫 셀로 사용할 수 있는 Colab 환경 셋업 스니펫.
+"""colab_header.py — Colab 또는 대화형 Python에서 사용할 공통 초기화 예제.
 
-Colab에서 사용하려면 이 파일을 노트북의 첫 셀로 복사하여 붙여넣으세요.
-로컬에서는 `requirements.txt`로 환경을 잡으면 됩니다.
+Colab에서는 먼저 저장소를 복제하고 requirements-colab.txt를 설치한다.
+이 파일은 일반 Python으로도 실행할 수 있다.
 """
-# ────────────────────────────────────────────────────────────────
-# Cell 1: Colab 환경 셋업 (Colab에서 한 번만 실행)
-# ────────────────────────────────────────────────────────────────
-"""
-!pip install -q pandas==2.2.* numpy==1.26.* matplotlib==3.8.* seaborn
-!pip install -q statsmodels==0.14.*
-!pip install -q scikit-learn==1.4.*
-!pip install -q xgboost==2.0.* lightgbm==4.3.* shap
-!pip install -q prophet
-!pip install -q torch
-"""
+from pathlib import Path
+import hashlib
+import os
+import platform
+import random
+import sys
 
-# ────────────────────────────────────────────────────────────────
-# Cell 2: 시드 고정 + 한글 폰트 설정
-# ────────────────────────────────────────────────────────────────
-import numpy as np, random, os, sys
-import matplotlib
-import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
 SEED = 42
-np.random.seed(SEED); random.seed(SEED)
-os.environ["PYTHONHASHSEED"] = str(SEED)
+random.seed(SEED)
+np.random.seed(SEED)
+
 try:
     import torch
-    torch.manual_seed(SEED); torch.cuda.manual_seed_all(SEED)
+
+    torch.manual_seed(SEED)
+    torch.cuda.manual_seed_all(SEED)
+    torch.use_deterministic_algorithms(True, warn_only=True)
 except ImportError:
     pass
 
-# 한글 폰트 (Colab은 NanumGothic 설치 필요)
-# !apt-get install -y fonts-nanum > /dev/null 2>&1
-# !fc-cache -fv > /dev/null
-from matplotlib import font_manager
-for fname in ("Malgun Gothic", "AppleGothic", "NanumGothic"):
-    if any(f.name == fname for f in font_manager.fontManager.ttflist):
-        matplotlib.rcParams["font.family"] = fname; break
-matplotlib.rcParams["axes.unicode_minus"] = False
+print(f"Python: {sys.version}")
+print(f"Platform: {platform.platform()}")
+print(f"PYTHONHASHSEED: {os.environ.get('PYTHONHASHSEED', 'not set before launch')}")
 
-# ────────────────────────────────────────────────────────────────
-# Cell 3: 데이터 로드
-# ────────────────────────────────────────────────────────────────
-import pandas as pd
-URL = "https://raw.githubusercontent.com/<repo>/data/kor_monthly_load.csv"
-# 로컬 사용 시:
-# df = pd.read_csv("D:/Research/TSF/data/kor_monthly_load.csv",
-#                  parse_dates=["date"]).set_index("date")
-df = pd.read_csv(URL, parse_dates=["date"]).set_index("date")
-print(f"data shape: {df.shape}")
-print(f"date range: {df.index.min().date()} → {df.index.max().date()}")
-assert df.shape == (160, 25), "데이터 형상이 예상과 다릅니다"
+DATA_PATH = Path("data/kor_monthly_load.csv")
+DATA_URL = (
+    "https://raw.githubusercontent.com/geuncheollee/tsf_book/"
+    "main/data/kor_monthly_load.csv"
+)
+source = DATA_PATH if DATA_PATH.exists() else DATA_URL
+df = pd.read_csv(source, parse_dates=["date"]).set_index("date")
 
-# 표준 분할
-TRAIN_START, TRAIN_END = "2012-01-01", "2021-12-01"
-VAL_START,   VAL_END   = "2022-01-01", "2023-12-01"
-train = df.loc[TRAIN_START:TRAIN_END, "consumption"]
-test  = df.loc[VAL_START:VAL_END,     "consumption"]
-print(f"train: {len(train)} months, test: {len(test)} months")
+if DATA_PATH.exists():
+    data_hash = hashlib.sha256(DATA_PATH.read_bytes()).hexdigest()
+    print(f"File SHA-256: {data_hash}")
+
+required = {"consumption", "avg_temp", "n_factories", "log_covid"}
+assert required.issubset(df.columns), "필수 열 누락"
+assert len(df.loc["2012":"2021"]) == 120, "학습 구간은 120개월이어야 함"
+
+train = df.loc["2012":"2021", "consumption"]
+test = df.loc["2022":"2023", "consumption"]
+print(f"data: {df.index.min().date()}..{df.index.max().date()}, rows={len(df)}")
+print(f"train={len(train)}, test={len(test)}")

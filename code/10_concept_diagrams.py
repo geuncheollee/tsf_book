@@ -167,17 +167,14 @@ ax.axis("off")
 plt.savefig(FIG/"fig_concept_07_regression_progression.png", dpi=150); plt.close()
 
 # === 8. Box-Jenkins 절차 플로우차트 ===
-fig, ax = plt.subplots(figsize=(7, 9))
+fig, ax = plt.subplots(figsize=(8, 7))
 steps = [
-    ("1. 시계열 그리기\n시각적 점검", "#3498db"),
-    ("2. 정상성 점검\nADF / KPSS 검정", "#9b59b6"),
-    ("3. 차분 결정\nd, D 값", "#e67e22"),
-    ("4. ACF/PACF로\np, q, P, Q 식별", "#27ae60"),
-    ("5. 모형 적합\nMLE", "#e74c3c"),
-    ("6. 잔차 진단\nLjung-Box", "#16a085"),
-    ("7. 예측 + 평가", "#2c3e50"),
+    ("1. 모형 식별\n시각화 · 정상성 · 차분 · ACF/PACF", "#3498db"),
+    ("2. 모수 추정\n최대우도법(MLE)", "#e74c3c"),
+    ("3. 진단 검토\n잔차 ACF · Ljung-Box 검정", "#16a085"),
+    ("4. 예측\n적합성이 확인된 모형 사용", "#2c3e50"),
 ]
-y_centers = np.linspace(8.5, 0.5, len(steps))
+y_centers = np.linspace(5.8, 0.8, len(steps))
 for i, ((lab, c), yc) in enumerate(zip(steps, y_centers)):
     rect = FancyBboxPatch((1, yc-0.45), 5, 0.9,
                           boxstyle="round,pad=0.04",
@@ -188,15 +185,21 @@ for i, ((lab, c), yc) in enumerate(zip(steps, y_centers)):
         ax.annotate("", xy=(3.5, y_centers[i+1]+0.5),
                     xytext=(3.5, yc-0.5),
                     arrowprops=dict(arrowstyle="->", lw=2, color="#2c3e50"))
-# 진단 실패 → 식별로 돌아가는 화살표
-ax.annotate("진단\n실패\n시", xy=(0.5, y_centers[3]),
-            xytext=(0.3, (y_centers[3]+y_centers[5])/2),
-            ha="center", fontsize=8, color="#c0392b",
-            arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.5,
-                            connectionstyle="arc3,rad=0.4"))
-ax.set_xlim(-0.5, 7); ax.set_ylim(-0.5, 10)
+# 진단 검토에서 모형 식별로 돌아가는 복귀 화살표
+return_arrow = FancyArrowPatch(
+    (1.0, y_centers[2]), (1.0, y_centers[0]),
+    arrowstyle="-|>", mutation_scale=16,
+    connectionstyle="arc3,rad=-0.55",
+    color="#c0392b", lw=2.2
+)
+ax.add_patch(return_arrow)
+ax.text(-0.40, (y_centers[0]+y_centers[2])/2,
+        "진단 기준을\n충족하지 못하면\n식별로 복귀",
+        ha="center", va="center", fontsize=8.5,
+        fontweight="bold", color="#c0392b")
+ax.set_xlim(-1.2, 7); ax.set_ylim(0, 7)
 ax.axis("off")
-ax.set_title("Box-Jenkins 모형 식별 절차", fontsize=13)
+ax.set_title("Box-Jenkins 모형 구축과 예측 절차", fontsize=13)
 plt.savefig(FIG/"fig_concept_08_boxjenkins.png", dpi=150); plt.close()
 
 # === 9. 시계열 분할 (롤링 윈도우) 다이어그램 ===

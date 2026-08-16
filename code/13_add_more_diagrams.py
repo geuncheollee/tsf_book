@@ -12,17 +12,18 @@ for fname in ("Malgun Gothic", "AppleGothic", "NanumGothic"):
 plt.rcParams["axes.unicode_minus"] = False
 from common import FIG
 
-# === 1. 6단계 예측 프로젝트 절차 다이어그램 ===
-fig, ax = plt.subplots(figsize=(8, 9))
+# === 1. 7단계 시계열 예측 절차 다이어그램 ===
+fig, ax = plt.subplots(figsize=(8, 10))
 steps = [
     ("1. 문제 정의\n누가·무엇을·언제까지", "#3498db"),
     ("2. 데이터 수집\n종속 + 외생변수", "#9b59b6"),
-    ("3. 탐색적 분석 (EDA)\n시계열·ACF·분해", "#e67e22"),
-    ("4. 모형 적합\n단순법부터 복잡까지", "#27ae60"),
-    ("5. 평가·진단\nMAPE·잔차", "#e74c3c"),
-    ("6. 운영\n모니터링·재학습", "#16a085"),
+    ("3. 데이터 분할\n학습·검증 구간", "#f1c40f"),
+    ("4. 탐색적 분석 (EDA)\n학습 구간만 분석", "#e67e22"),
+    ("5. 모형 적합과 예측\n적합·검증 구간 예측", "#27ae60"),
+    ("6. 평가·진단\nMAPE·잔차", "#e74c3c"),
+    ("7. 운영\n모니터링·재학습", "#16a085"),
 ]
-y_centers = np.linspace(8.5, 0.5, len(steps))
+y_centers = np.linspace(9.0, 1.4, len(steps))
 for i, ((lab, c), yc) in enumerate(zip(steps, y_centers)):
     rect = FancyBboxPatch((1, yc-0.5), 5.5, 1.0,
                           boxstyle="round,pad=0.04",
@@ -33,9 +34,12 @@ for i, ((lab, c), yc) in enumerate(zip(steps, y_centers)):
         ax.annotate("", xy=(3.75, y_centers[i+1]+0.55),
                     xytext=(3.75, yc-0.55),
                     arrowprops=dict(arrowstyle="->", lw=2.5, color="#2c3e50"))
-ax.set_xlim(-0.5, 7); ax.set_ylim(-0.5, 10)
+ax.text(3.75, 0.25,
+        "※ 분석·평가 결과에 따라 문제 정의와 데이터 수집 단계로 되돌아갈 수 있음",
+        ha="center", va="center", fontsize=8.5, color="#34495e")
+ax.set_xlim(-0.5, 7); ax.set_ylim(0, 10.5)
 ax.axis("off")
-ax.set_title("예측 프로젝트의 6단계", fontsize=14)
+ax.set_title("시계열 예측의 7단계 절차", fontsize=14)
 plt.savefig(FIG/"fig_03_01_project_steps.png", dpi=150, bbox_inches="tight"); plt.close()
 
 # === 2. 평가지표 비교 (MAE/RMSE/MAPE/sMAPE) ===
@@ -150,7 +154,7 @@ plt.savefig(FIG/"fig_10_02_lstm_gates.png", dpi=150, bbox_inches="tight"); plt.c
 mapes = {
     "Mean": 6.98, "Naïve": 11.79, "Drift": 13.06, "Seasonal Naïve": 2.44,
     "SES": 6.25, "Holt": 6.58, "HW additive": 4.10, "HW multiplicative": 3.91,
-    "회귀 M1": 6.76, "회귀 M2": 2.74, "회귀 M5": 2.01,
+    "회귀 R1": 6.76, "회귀 R2": 2.74, "회귀 R5": 2.01,
     "AR(1)": 9.77, "ARMA(1,1)": 6.67, "ARIMA": 6.42,
     "SARIMA": 4.60, "SARIMAX": 3.09,
     "RF": 3.87, "XGBoost": 3.67, "LightGBM": 3.50,
@@ -171,6 +175,6 @@ for i, v in enumerate(values):
     ax.text(v+0.05, i, f"{v:.2f}%", va="center", fontsize=8)
 ax.grid(alpha=0.3, axis="x")
 plt.tight_layout()
-plt.savefig(FIG/"fig_14_03_final_ranking.png", dpi=150, bbox_inches="tight"); plt.close()
+plt.savefig(FIG/"fig_13_01_all_models.png", dpi=150, bbox_inches="tight"); plt.close()
 
 print("Additional diagrams done.")

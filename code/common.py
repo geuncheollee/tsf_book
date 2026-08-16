@@ -14,10 +14,12 @@ matplotlib.rcParams["figure.dpi"] = 110
 matplotlib.rcParams["savefig.dpi"] = 150
 matplotlib.rcParams["savefig.bbox"] = "tight"
 
-ROOT = Path(r"D:/Research/TSF")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/"data/kor_monthly_load.csv"
 FIG = ROOT/"figures"
 RES = ROOT/"results"
+FIG.mkdir(parents=True, exist_ok=True)
+RES.mkdir(parents=True, exist_ok=True)
 
 TRAIN_END = "2021-12-01"
 VAL_START = "2022-01-01"

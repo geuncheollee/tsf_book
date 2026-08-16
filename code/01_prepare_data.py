@@ -1,17 +1,23 @@
 """
 01_prepare_data.py — 원시 MonthlyLoad.csv를 정제하여 표준 데이터셋 저장.
 
-입력:  D:/Research/TSF/MonthlyLoad.csv
-출력:  D:/Research/TSF/data/kor_monthly_load.csv (UTF-8, 정제됨)
-       D:/Research/TSF/results/data_summary.json
+입력:  raw_data/MonthlyLoad.csv (또는 TSF_RAW_DATA로 지정한 폴더)
+출력:  data/kor_monthly_load.csv (UTF-8, 정제됨)
+       results/data_summary.json
 """
 import json
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(r"D:/Research/TSF")
-SRC = ROOT / "MonthlyLoad.csv"
+ROOT = Path(__file__).resolve().parents[1]
+RAW = Path(os.environ.get("TSF_RAW_DATA", ROOT / "raw_data"))
+SRC = RAW / "MonthlyLoad.csv"
+if not SRC.exists():
+    raise FileNotFoundError(
+        f"원시 파일이 없습니다: {SRC}. data/SOURCES.md를 참고하세요."
+    )
 OUT_DATA = ROOT / "data" / "kor_monthly_load.csv"
 OUT_SUMMARY = ROOT / "results" / "data_summary.json"
 

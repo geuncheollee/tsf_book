@@ -138,10 +138,15 @@ diff_specs = [
     ("이중 차분 (Δ·Δ₁₂y_t, 모두 제거)", y.diff().diff(12).dropna()),
 ]
 colors = ["#2c3e50", "#3498db", "#e67e22", "#27ae60"]
-for ax, (name, series), c in zip(axes, diff_specs, colors):
+for i, (ax, (name, series), c) in enumerate(zip(axes, diff_specs, colors)):
     ax.plot(series.index, series.values, color=c, lw=1.2)
     ax.set_title(name, fontsize=11)
-    ax.axhline(0, color="k", lw=0.4)
+    if i == 0:
+        y_min, y_max = series.min(), series.max()
+        padding = (y_max - y_min) * 0.06
+        ax.set_ylim(y_min - padding, y_max + padding)
+    else:
+        ax.axhline(0, color="k", lw=0.4)
     ax.grid(alpha=0.3)
 fig.suptitle("차분의 효과 — 한국 월별 전력소비 (2012-2021)", fontsize=13, y=1.00)
 plt.tight_layout()
@@ -152,9 +157,9 @@ plt.savefig(FIG/"fig_07_08_differencing_effect.png", dpi=150, bbox_inches="tight
 # ════════════════════════════════════════════════════════════════
 train = df.loc["2012":"2021", "consumption"]
 test  = df.loc["2022":"2023", "consumption"]
-sarima = SARIMAX(train, order=(1,1,1), seasonal_order=(1,1,1,M),
+sarima = SARIMAX(train, order=(0,1,2), seasonal_order=(0,1,1,M),
                   enforce_stationarity=False, enforce_invertibility=False).fit(disp=False)
-res = sarima.resid
+res = sarima.resid.iloc[sarima.loglikelihood_burn:]
 
 fig, axes = plt.subplots(2, 2, figsize=(12, 8))
 axes[0,0].plot(res.index, res.values, color="#2c3e50", lw=1.0)
@@ -167,12 +172,12 @@ axes[0,1].plot(xs, 1/(sig*np.sqrt(2*np.pi))*np.exp(-(xs-mu)**2/(2*sig**2)),
                 color="red", lw=2, label="정규분포")
 axes[0,1].set_title("잔차 히스토그램 — 정규분포 모양"); axes[0,1].legend()
 plot_acf(res, lags=24, ax=axes[1,0])
-axes[1,0].set_title("잔차 ACF — 모든 막대가 신뢰구간 안")
+axes[1,0].set_title("잔차 ACF — 대부분의 막대가 신뢰구간 안")
 from scipy import stats
 stats.probplot(res, dist="norm", plot=axes[1,1])
 axes[1,1].set_title("Q-Q 플롯 — 직선에 가까워야 함")
 axes[1,1].grid(alpha=0.3)
-fig.suptitle("SARIMA(1,1,1)(1,1,1)₁₂ 잔차 4종 진단", fontsize=13, y=1.00)
+fig.suptitle("SARIMA(0,1,2)(0,1,1)₁₂ 잔차 4종 진단", fontsize=13, y=1.00)
 plt.tight_layout()
 plt.savefig(FIG/"fig_07_09_residual_diagnostics.png", dpi=150, bbox_inches="tight"); plt.close()
 

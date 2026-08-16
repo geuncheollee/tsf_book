@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Environments and editors
+.venv/
+venv/
+.env
+.Rhistory
+.obsidian/
+
+# Generated book outputs and private author materials
+/figures/
+/results/
+/solutions/
+/exercises/archive/
+/manuscript_v*/
+/my_paper/
+/tmp/
+/scratch_papers/
+/raw_data/
+
+# Authoring sources at the workspace root
+/*.py
+/*.csv
+/*.docx
+/*.pdf
+/*.md
+!/README.md
+/*.txt
+!/requirements.txt
+!/requirements-colab.txt
+/HANDOFF.md
+/Machine Learning/
+/Statistics/
+/Time Series/
+
+# Internal manuscript/audit utilities not distributed to readers
+/code/14_append_exercise_refs.py
+/code/1[7-9]_*.py
+/code/2[0-6]_*.py
+/code/2[8-9]_*.py
+/code/3[0-4]_*.py
+/code/37_*.py
+/code/39_*.py
+/code/[4-9][0-9]_*.py
+/code/count_pages*.py
+/code/test_chronos.py
+/code/*.txt
+/code/*.json
+/code/*.md
+!/code/README.md

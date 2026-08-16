@@ -1,5 +1,5 @@
 """
-16_interaction_rf_shap.py — interaction 비교(M4 vs M5), RF variable importance, SHAP 예제.
+16_interaction_rf_shap.py — interaction 비교(R4 vs R5), RF variable importance, SHAP 예제.
 """
 import warnings; warnings.filterwarnings("ignore")
 import json
@@ -31,48 +31,48 @@ valid_df = wide.loc["2022":"2023"].copy()
 def mape(a, f): return float(np.mean(np.abs((a-f)/a))*100)
 
 # ════════════════════════════════════════════════════════════════
-# Part 1: M4 vs M5 — interaction 효과 정량화
+# Part 1: R4 vs R5 — interaction 효과 정량화
 # ════════════════════════════════════════════════════════════════
-print("\n=== Part 1: M4 vs M5 interaction ===")
-m4 = smf.ols("consumption ~ t + C(month_cat) + y_lag12 + "
+print("\n=== Part 1: R4 vs R5 interaction ===")
+r4 = smf.ols("consumption ~ t + C(month_cat) + y_lag12 + "
               "avg_temp + days_in_month + holidays_weekday + "
               "n_factories + log_covid", data=train_df).fit()
-fc4 = m4.predict(valid_df)
+fc4 = r4.predict(valid_df)
 mape4 = mape(valid_df["consumption"], fc4)
 
-# M5: + interaction (n_factories × month)
-m5 = smf.ols("consumption ~ C(month_cat) + y_lag12 + "
+# R5: + interaction (n_factories × month)
+r5 = smf.ols("consumption ~ C(month_cat) + y_lag12 + "
               "avg_temp + days_in_month + holidays_weekday + "
               "n_factories + C(month_cat):n_factories + log_covid",
               data=train_df).fit()
-fc5 = m5.predict(valid_df)
+fc5 = r5.predict(valid_df)
 mape5 = mape(valid_df["consumption"], fc5)
 
-# M5b: + interaction (month × avg_temp) — 추가 상호작용
-m5b = smf.ols("consumption ~ C(month_cat) + y_lag12 + "
+# R5b: + interaction (month × avg_temp) — 추가 상호작용
+r5b = smf.ols("consumption ~ C(month_cat) + y_lag12 + "
                "avg_temp + days_in_month + holidays_weekday + "
                "n_factories + C(month_cat):n_factories + "
                "C(month_cat):avg_temp + log_covid",
                data=train_df).fit()
-fc5b = m5b.predict(valid_df)
+fc5b = r5b.predict(valid_df)
 mape5b = mape(valid_df["consumption"], fc5b)
 
-print(f"M4 (외생변수 1차항만):              MAPE = {mape4:.2f}%, R² = {m4.rsquared:.4f}")
-print(f"M5 (+ n_factories × month):       MAPE = {mape5:.2f}%, R² = {m5.rsquared:.4f}")
-print(f"M5b (+ avg_temp × month 추가):     MAPE = {mape5b:.2f}%, R² = {m5b.rsquared:.4f}")
+print(f"R4 (외생변수 1차항만):              MAPE = {mape4:.2f}%, R² = {r4.rsquared:.4f}")
+print(f"R5 (+ n_factories × month):       MAPE = {mape5:.2f}%, R² = {r5.rsquared:.4f}")
+print(f"R5b (+ avg_temp × month 추가):     MAPE = {mape5b:.2f}%, R² = {r5b.rsquared:.4f}")
 
-# 그림: M4 vs M5 잔차 비교
+# 그림: R4 vs R5 잔차 비교
 fig, axes = plt.subplots(1, 2, figsize=(13, 4.5))
 ax = axes[0]
-ax.plot(train_df.index, m4.resid.values, color="#3498db", lw=1, alpha=0.7, label="M4 잔차")
-ax.plot(train_df.index, m5.resid.values, color="#e74c3c", lw=1, alpha=0.7, label="M5 잔차")
+ax.plot(train_df.index, r4.resid.values, color="#3498db", lw=1, alpha=0.7, label="R4 잔차")
+ax.plot(train_df.index, r5.resid.values, color="#e74c3c", lw=1, alpha=0.7, label="R5 잔차")
 ax.axhline(0, color="black", lw=0.5)
-ax.set_title("M4 vs M5: 학습 데이터 잔차"); ax.legend()
+ax.set_title("R4 vs R5: 학습 데이터 잔차"); ax.legend()
 ax.set_ylabel("잔차 (GWh)"); ax.grid(alpha=0.3)
 
 ax = axes[1]
 mapes = [mape4, mape5, mape5b]
-labels = ["M4\n외생변수만", "M5\n+ 공장수×월", "M5b\n+ 공장수×월\n+ 기온×월"]
+labels = ["R4\n외생변수만", "R5\n+ 공장수×월", "R5b\n+ 공장수×월\n+ 기온×월"]
 colors = ["#3498db", "#27ae60", "#e74c3c"]
 ax.bar(range(3), mapes, color=colors)
 ax.set_xticks(range(3)); ax.set_xticklabels(labels, fontsize=9)
@@ -84,17 +84,17 @@ ax.grid(alpha=0.3, axis="y")
 plt.tight_layout()
 plt.savefig(FIG/"fig_06_03_interaction_effect.png", dpi=150, bbox_inches="tight"); plt.close()
 
-# 그림: M4 vs M5의 예측 vs 실제 비교
+# 그림: R4 vs R5의 예측 vs 실제 비교
 fig, ax = plt.subplots(figsize=(11, 4.5))
 ax.plot(valid_df.index, valid_df["consumption"].values, color="black", lw=2.5, label="실제")
 ax.plot(valid_df.index, fc4.values, color="#3498db", lw=1.8, ls="--",
-         label=f"M4 (외생변수만, MAPE={mape4:.2f}%)")
+         label=f"R4 (외생변수만, MAPE={mape4:.2f}%)")
 ax.plot(valid_df.index, fc5.values, color="#e74c3c", lw=1.8,
-         label=f"M5 (+ 공장수×월 interaction, MAPE={mape5:.2f}%)")
-ax.set_title("M4 → M5: Interaction 항 추가가 만드는 개선")
+         label=f"R5 (+ 공장수×월 interaction, MAPE={mape5:.2f}%)")
+ax.set_title("R4 → R5: Interaction 항 추가가 만드는 개선")
 ax.set_ylabel("소비량 (GWh)"); ax.legend(loc="upper left"); ax.grid(alpha=0.3)
 plt.tight_layout()
-plt.savefig(FIG/"fig_06_04_M4_vs_M5_forecast.png", dpi=150, bbox_inches="tight"); plt.close()
+plt.savefig(FIG/"fig_06_04_R4_vs_R5_forecast.png", dpi=150, bbox_inches="tight"); plt.close()
 
 # Interaction 효과의 시각화: 공장 수 효과가 *월별로* 다름
 fig, ax = plt.subplots(figsize=(10, 5))
@@ -129,11 +129,12 @@ y_tr = df.loc["2012":"2021", "consumption"]
 X_te = df.loc["2022":"2023", features]
 y_te = df.loc["2022":"2023", "consumption"]
 
-rf = RandomForestRegressor(n_estimators=200, max_depth=5, random_state=42).fit(X_tr, y_tr)
-xgb_m = XGBRegressor(n_estimators=200, learning_rate=0.1, max_depth=3,
+rf = RandomForestRegressor(n_estimators=100, max_depth=5, max_features=0.7,
+                           random_state=42).fit(X_tr, y_tr)
+xgb_m = XGBRegressor(n_estimators=100, learning_rate=0.1, max_depth=3,
                      random_state=42, verbosity=0).fit(X_tr, y_tr)
-lgbm_m = LGBMRegressor(n_estimators=200, learning_rate=0.1, max_depth=3,
-                      random_state=42, verbose=-1).fit(X_tr, y_tr)
+lgbm_m = LGBMRegressor(n_estimators=100, learning_rate=0.1, max_depth=3,
+                       random_state=42, verbose=-1).fit(X_tr, y_tr)
 
 rf_imp = rf.feature_importances_
 xgb_imp = xgb_m.feature_importances_
@@ -204,9 +205,9 @@ except Exception as e:
 
 # 결과 저장
 results = {
-    "M4_mape": mape4, "M5_mape": mape5, "M5b_mape": mape5b,
-    "M4_r2": float(m4.rsquared), "M5_r2": float(m5.rsquared),
-    "M5b_r2": float(m5b.rsquared),
+    "R4_mape": mape4, "R5_mape": mape5, "R5b_mape": mape5b,
+    "R4_r2": float(r4.rsquared), "R5_r2": float(r5.rsquared),
+    "R5b_r2": float(r5b.rsquared),
     "rf_importance": dict(zip(features, [float(x) for x in rf_imp])),
     "xgb_importance": dict(zip(features, [float(x) for x in xgb_imp])),
     "lgbm_importance": dict(zip(features, [float(x) for x in lgbm_imp])),

@@ -3,20 +3,24 @@
 출력: data/busan_container.csv, singapore_container.csv, singapore_visitors.csv,
       singapore_passengers.csv, kr_daily_peak_winter.csv
 """
+import os
 from pathlib import Path
 import numpy as np, pandas as pd
 
-ROOT = Path(r"D:/Research/TSF")
+ROOT = Path(__file__).resolve().parents[1]
+RAW = Path(os.environ.get("TSF_RAW_DATA", ROOT / "raw_data"))
 DATA = ROOT/"data"
 DATA.mkdir(exist_ok=True)
 
 def read(p, enc=None):
     for e in ([enc] if enc else ["utf-8", "cp949", "euc-kr", "latin-1"]):
         try:
-            return pd.read_csv(ROOT/p, encoding=e)
+            return pd.read_csv(RAW/p, encoding=e)
         except (UnicodeDecodeError, Exception):
             continue
-    raise RuntimeError(f"failed to read {p}")
+    raise FileNotFoundError(
+        f"원시 파일을 읽을 수 없습니다: {RAW/p}. data/SOURCES.md를 참고하세요."
+    )
 
 # ─────────────────────────────────────────────────────────
 # 1. 부산항 컨테이너 (2008-01 ~ 2022-12, 단위: TEU)
@@ -46,6 +50,7 @@ sc = sc.rename(columns={
     "date": "date",
 })
 sc["date"] = pd.to_datetime(sc["date"])
+sc = sc.dropna(subset=["date"])
 sc = sc.set_index("date").sort_index()
 keep = ["throughput", "wti", "log_wti", "china_export_total",
         "china_covid", "usa_covid", "sg_covid"]
